@@ -1,26 +1,246 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE SORBET SOCIETY — Design System
+   Theme: Dark, Cold, Luxury (Refined)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@theme {
+  /* ─────────────────────────────────────────────────────────────────────────
+   * Colors - Refined to match image sequence background
+   * ───────────────────────────────────────────────────────────────────────── */
+  --color-deep-teal: #0a4854; /* Precisely matched to the watermelon sequence background */
+  --color-sorbet-pink: #ef476f;
+  --color-white: #e0f2f1; /* "Ice White" - subtle blue tint for better cohesion and less harshness */
+  --color-ice-blue: #b2ebf2; /* Brighter accent for text */
+  --color-text-main: #e0f2f1;
+  --color-text-muted: rgba(224, 242, 241, 0.6);
+  --color-frost: rgba(255, 255, 255, 0.08);
+  --color-mist: rgba(255, 255, 255, 0.04);
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+   * Typography
+   * ───────────────────────────────────────────────────────────────────────── */
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+   * Spacing & Sizing
+   * ───────────────────────────────────────────────────────────────────────── */
+  --section-padding: clamp(4rem, 10vw, 8rem);
+  --container-max: 1440px;
+  
+  /* ─────────────────────────────────────────────────────────────────────────
+   * Transitions
+   * ───────────────────────────────────────────────────────────────────────── */
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ═══════════════════════════════════════════════════════════════════════════
+   Base Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-deep-teal);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global Atmosphere Vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    transparent 20%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Typography
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Overlay Text Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.overlay-text {
+  position: absolute;
+  pointer-events: none;
+  text-align: center;
+  z-index: 10;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  will-change: opacity, transform;
+}
+
+.overlay-title {
+  font-size: clamp(4rem, 15vw, 12rem);
+  line-height: 0.9;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.overlay-subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.4em;
+  opacity: 0.8;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Canvas Container
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.sequence-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sequence-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  /* Full screen canvas */
+  width: 100vw;
+  height: 100vh;
+  will-change: contents;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Pinned Section
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.hero-pin-wrapper {
+  position: relative;
+  height: 400vh;
+}
+
+.hero-pinned {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Content Sections
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.content-section {
+  position: relative;
+  padding: var(--section-padding) 2rem;
+  background-color: var(--color-deep-teal);
+  /* Add subtle texture */
+  background-image: 
+    radial-gradient(circle at 50% -20%, var(--color-ice-blue) 0%, transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 40px 40px, 40px 40px;
+}
+
+.frosted-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.4s var(--ease-smooth);
+}
+
+.frosted-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-sorbet-pink);
+  transform: translateY(-8px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Ambient Effects
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.ambient-glow {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vmax;
+  height: 80vmax;
+  background: radial-gradient(
+    circle,
+    var(--color-sorbet-pink) 0%,
+    transparent 60%
+  );
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(100px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Loading State
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--color-deep-teal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  transition: opacity 0.6s var(--ease-smooth);
+}
+
+.loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-text {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.loading-bar {
+  width: 200px;
+  height: 2px;
+  background-color: var(--color-frost);
+  margin-top: 2rem;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.loading-progress {
+  height: 100%;
+  background-color: var(--color-sorbet-pink);
+  transition: width 0.3s var(--ease-smooth);
 }
