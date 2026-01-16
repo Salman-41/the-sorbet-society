@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
-import CTAOverlay from "@/components/CTAOverlay";
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
@@ -44,21 +43,6 @@ export default function Home() {
               captured in high-fidelity motion.
             </p>
           </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════
-            CTA SECTION — Cinematic Climax
-            The mango sequence is now the backdrop for the final invitation.
-        ═══════════════════════════════════════════════════════════════════ */}
-        <section id="cta-scrollytelling" className="relative z-20">
-          <FrameSequence
-            frameCount={120}
-            framePath="/sequence2/frame-"
-            uniqueId="cta-mango"
-            showLoading={false}
-            exitType="fade"
-          />
-          <CTAOverlay triggerId="cta-scrollytelling" />
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
