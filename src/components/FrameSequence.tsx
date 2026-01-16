@@ -130,8 +130,8 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
     // Create animation object
     const frameObj = { frame: 0 };
 
-    // Setup ScrollTrigger with GSAP
-    const scrollTrigger = gsap.to(frameObj, {
+    // Setup ScrollTrigger for Sequence Scrubbing
+    const scrubTrigger = gsap.to(frameObj, {
       frame: FRAME_COUNT - 1,
       ease: "none",
       scrollTrigger: {
@@ -139,7 +139,7 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
         start: "top top",
         end: "+=300%",
         pin: true,
-        scrub: 0.5, // Smooth scrubbing
+        scrub: 0.5,
         anticipatePin: 1,
         onUpdate: (self) => {
           const frameIndex = Math.round(frameObj.frame);
@@ -150,10 +150,30 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
       },
     });
 
+    // Setup ScrollTrigger for Hero Exit Transition (Awwwards Style Zoom Out)
+    const exitTrigger = gsap.fromTo(
+      canvasRef.current,
+      { scale: 1, opacity: 1 },
+      {
+        scale: 0.8,
+        opacity: 0.3,
+        filter: "blur(20px)",
+        ease: "power2.inOut",
+        scrollTrigger: {
+          trigger: container,
+          start: "bottom bottom", // When user starts leaves the sequence pin
+          end: "bottom center",
+          scrub: true,
+        },
+      }
+    );
+
     // Cleanup
     return () => {
-      scrollTrigger.scrollTrigger?.kill();
-      scrollTrigger.kill();
+      scrubTrigger.scrollTrigger?.kill();
+      scrubTrigger.kill();
+      exitTrigger.scrollTrigger?.kill();
+      exitTrigger.kill();
     };
   }, [isLoaded, drawFrame]);
 

@@ -7,14 +7,22 @@
 
 @theme {
   /* ─────────────────────────────────────────────────────────────────────────
-   * Colors - Refined to match image sequence background
+   * Earthy Luxury Palette
    * ───────────────────────────────────────────────────────────────────────── */
-  --color-deep-teal: #0a4854; /* Precisely matched to the watermelon sequence background */
-  --color-sorbet-pink: #ef476f;
-  --color-white: #e0f2f1; /* "Ice White" - subtle blue tint for better cohesion and less harshness */
-  --color-ice-blue: #b2ebf2; /* Brighter accent for text */
-  --color-text-main: #e0f2f1;
-  --color-text-muted: rgba(224, 242, 241, 0.6);
+  --color-hunter-green: #386641;
+  --color-sage-green: #6a994e;
+  --color-yellow-green: #a7c957;
+  --color-champagne: #f2e8cf;
+  --color-blushed-brick: #bc4749;
+
+  /* Map to design tokens */
+  --color-deep-teal: var(--color-hunter-green);
+  --color-sorbet-pink: var(--color-blushed-brick);
+  --color-white: var(--color-champagne);
+  --color-ice-blue: var(--color-sage-green);
+  --color-text-main: var(--color-sage-green); /* Changed from champagne to sage-green for more color */
+  --color-text-muted: var(--color-champagne); /* Champagne for body/muted text */
+  --color-text-accent: var(--color-yellow-green);
   --color-frost: rgba(255, 255, 255, 0.08);
   --color-mist: rgba(255, 255, 255, 0.04);
   
@@ -157,11 +165,11 @@ h1, h2, h3, h4, h5, h6 {
   position: relative;
   padding: var(--section-padding) 2rem;
   background-color: var(--color-deep-teal);
-  /* Add subtle texture */
+  /* Add subtle earthy texture */
   background-image: 
-    radial-gradient(circle at 50% -20%, var(--color-ice-blue) 0%, transparent 50%),
-    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    radial-gradient(circle at 50% -20%, var(--color-sage-green) 0%, transparent 50%),
+    linear-gradient(rgba(242, 232, 207, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(242, 232, 207, 0.02) 1px, transparent 1px);
   background-size: 100% 100%, 40px 40px, 40px 40px;
 }
 

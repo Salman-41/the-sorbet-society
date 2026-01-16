@@ -26,41 +26,45 @@ export default function OverlayText({
 
     // Wait for ScrollTrigger to be ready
     const ctx = gsap.context(() => {
-      // "PURE FLAVOR" fades out as scroll starts (0% → 30%)
-      gsap.fromTo(
-        pureFlavor,
-        { opacity: 1, y: 0, scale: 1 },
-        {
-          opacity: 0,
-          y: -50,
-          scale: 0.95,
-          ease: "power2.in",
-          scrollTrigger: {
-            trigger: triggerSelector,
-            start: "top top",
-            end: "+=30%",
-            scrub: true,
-          },
-        }
+      // Create a timeline for the text overlay
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".hero-pin-wrapper",
+          start: "top top",
+          end: "+=300%",
+          scrub: 0.5,
+        },
+      });
+
+      // 1. "PURE FLAVOR" Fades out at the start
+      tl.to(pureFlavorRef.current, {
+        opacity: 0,
+        y: -50,
+        scale: 1.1,
+        duration: 1,
+      }, 0);
+
+      // 2. "UNLEASHED" Fades in at the end of explosion (70-100% of hero pin)
+      tl.fromTo(
+        unleashedRef.current,
+        { opacity: 0, y: 50, scale: 0.9 },
+        { opacity: 1, y: 0, scale: 1, duration: 1 },
+        2 // Starts around 2/3rds into the timeline
       );
 
-      // "UNLEASHED" fades in near the end (70% → 100%)
-      gsap.fromTo(
-        unleashed,
-        { opacity: 0, y: 50, scale: 1.05 },
-        {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: triggerSelector,
-            start: "top -200%",
-            end: "+=30%",
-            scrub: true,
-          },
-        }
-      );
+      // 3. EXIT ANIMATION: Fade out UNLEASHED as we leave the pin
+      // We'll use a separate ScrollTrigger for the exit to be precise
+      gsap.to(containerRef.current, {
+        opacity: 0,
+        y: -100,
+        scale: 0.9,
+        scrollTrigger: {
+          trigger: ".hero-pin-wrapper",
+          start: "bottom bottom", // When pinned section starts to unpin
+          end: "bottom center",
+          scrub: true,
+        },
+      });
     }, container);
 
     return () => ctx.revert();

@@ -1,6 +1,7 @@
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
 import OverlayText from "@/components/OverlayText";
+import ContentReveal from "../components/ContentReveal";
 
 export default function Home() {
   return (
@@ -21,13 +22,13 @@ export default function Home() {
         {/* ═══════════════════════════════════════════════════════════════════
             About Section — Post-Explosion Content
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="content-section relative z-20 min-h-screen border-t border-white/5">
+        <ContentReveal className="content-section relative z-20 min-h-screen border-t border-white/5">
           <div className="mx-auto max-w-4xl text-center">
             <h2 className="font-[family-name:var(--font-heading)] text-5xl md:text-7xl mb-12 leading-tight text-[--color-text-main]">
               Crafted with
-              <span className="text-[--color-sorbet-pink] drop-shadow-[0_0_20px_rgba(239,71,111,0.3)]"> Passion</span>
+              <span className="text-[--color-sorbet-pink] drop-shadow-[0_0_20px_rgba(188,71,73,0.3)]"> Passion</span>
             </h2>
-            <p className="font-[family-name:var(--font-body)] text-xl md:text-2xl leading-relaxed text-[--color-text-muted] max-w-2xl mx-auto mb-20">
+            <p className="font-[family-name:var(--font-body)] text-xl md:text-2xl leading-relaxed text-[--color-text-muted] opacity-80 max-w-2xl mx-auto mb-20">
               Every scoop is a symphony of the finest fruits, hand-selected at peak ripeness and transformed into frozen perfection.
             </p>
 
@@ -64,12 +65,12 @@ export default function Home() {
               </div>
             </div>
           </div>
-        </section>
+        </ContentReveal>
 
         {/* ═══════════════════════════════════════════════════════════════════
             Flavors Section
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="content-section relative z-20 min-h-screen pt-32">
+        <ContentReveal className="content-section relative z-20 min-h-screen pt-32">
           <div className="mx-auto max-w-7xl">
             <h2 className="font-[family-name:var(--font-heading)] text-5xl md:text-8xl text-center mb-24 text-[--color-text-main]">
               The <span className="text-[--color-sorbet-pink]">Collection</span>
@@ -96,10 +97,10 @@ export default function Home() {
               {/* Flavor 2 */}
               <div className="frosted-card group overflow-hidden rounded-3xl p-12">
                 <div className="flex justify-between items-start mb-8">
-                  <span className="inline-block px-5 py-2 text-xs tracking-widest uppercase bg-amber-500/20 text-amber-500 rounded-full font-bold">
+                  <span className="inline-block px-5 py-2 text-xs tracking-widest uppercase bg-[--color-yellow-green]/20 text-[--color-yellow-green] rounded-full font-bold">
                     Bestseller
                   </span>
-                  <div className="w-20 h-20 bg-amber-500/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
+                  <div className="w-20 h-20 bg-[--color-yellow-green]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
                 </div>
                 <h3 className="font-[family-name:var(--font-heading)] text-3xl md:text-5xl mb-6 text-[--color-text-main]">
                   Mango Sunrise
@@ -107,11 +108,11 @@ export default function Home() {
                 <p className="text-[--color-text-muted] text-lg leading-relaxed mb-8">
                   Alphonso mangoes from the tropics, blended with passion fruit and a clean citrus zest finish.
                 </p>
-                <div className="h-1 w-0 bg-amber-500 group-hover:w-full transition-all duration-700" />
+                <div className="h-1 w-0 bg-[--color-yellow-green] group-hover:w-full transition-all duration-700" />
               </div>
             </div>
           </div>
-        </section>
+        </ContentReveal>
 
         {/* ═══════════════════════════════════════════════════════════════════
             CTA Section
@@ -136,24 +137,24 @@ export default function Home() {
         {/* ═══════════════════════════════════════════════════════════════════
             Footer
         ═══════════════════════════════════════════════════════════════════ */}
-        <footer className="relative z-20 border-t border-white/10 py-12">
+        <footer className="relative z-20 border-t border-[--color-text-muted] py-12">
           <div className="mx-auto max-w-6xl px-8">
             <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="font-[family-name:var(--font-heading)] text-2xl">
+              <div className="font-[family-name:var(--font-heading)] text-2xl text-[--color-text-main]">
                 The Sorbet Society
               </div>
-              <div className="flex gap-8 text-sm opacity-60">
-                <a href="#" className="hover:opacity-100 transition-opacity">
+              <div className="flex gap-8 text-sm text-[--color-text-accent]">
+                <a href="#" className="hover:text-[--color-text-main] transition-colors">
                   Instagram
                 </a>
-                <a href="#" className="hover:opacity-100 transition-opacity">
+                <a href="#" className="hover:text-[--color-text-main] transition-colors">
                   Twitter
                 </a>
-                <a href="#" className="hover:opacity-100 transition-opacity">
+                <a href="#" className="hover:text-[--color-text-main] transition-colors">
                   Contact
                 </a>
               </div>
-              <div className="text-sm opacity-40">
+              <div className="text-sm text-[--color-text-muted] opacity-40">
                 © 2026 The Sorbet Society. All rights reserved.
               </div>
             </div>
