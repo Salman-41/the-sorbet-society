@@ -1,6 +1,7 @@
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
 import HeroOverlay from "@/components/HeroOverlay";
+import MangoOverlay from "@/components/MangoOverlay";
 
 export default function Home() {
   return (
@@ -72,8 +73,19 @@ export default function Home() {
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
+            TRANSITION — Visual Breathing Room
+            Dramatic gradient fade before the mango sequence
+        ═══════════════════════════════════════════════════════════════════ */}
+        <section 
+          className="relative z-20 h-[50vh]"
+          style={{
+            background: "linear-gradient(180deg, var(--color-deep-sea) 0%, var(--color-teal-dark) 100%)",
+          }}
+        />
+
+        {/* ═══════════════════════════════════════════════════════════════════
             MANGO SEQUENCE — Second Scrollytelling Experience
-            120 frames of mango reveal, creating a layered narrative.
+            120 frames of mango reveal with editorial overlay.
         ═══════════════════════════════════════════════════════════════════ */}
         <section id="mango-sequence" className="relative z-20">
           <FrameSequence
@@ -82,6 +94,7 @@ export default function Home() {
             uniqueId="collection-mango"
             showLoading={false}
           />
+          <MangoOverlay />
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════

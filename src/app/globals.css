@@ -126,7 +126,9 @@ body::after {
 
 .text-mango {
   color: var(--color-mango);
-  text-shadow: 0 0 40px rgba(233, 196, 106, 0.3);
+  text-shadow: 
+    0 0 40px rgba(233, 196, 106, 0.4),
+    0 0 80px rgba(255, 183, 3, 0.2);
 }
 
 .body-large {
