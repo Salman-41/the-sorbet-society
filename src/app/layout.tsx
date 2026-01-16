@@ -1,25 +1,26 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Bodoni_Moda, Sora } from "next/font/google";
 import "./globals.css";
 
-const playfairDisplay = Playfair_Display({
-  variable: "--font-heading",
+const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
+  variable: "--font-display",
   display: "swap",
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const inter = Inter({
-  variable: "--font-body",
+const sora = Sora({
   subsets: ["latin"],
+  variable: "--font-body",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "The Sorbet Society | Pure Flavor Unleashed",
+  title: "The Sorbet Society | Artisanal Frozen Indulgence",
   description:
-    "Experience the explosion of pure, artisanal sorbet. A luxury frozen dessert brand crafted with the finest ingredients.",
+    "Experience the pinnacle of frozen luxury. Hand-crafted sorbets from the world's finest fruits, flash-frozen at peak perfection.",
   keywords: ["sorbet", "luxury", "artisanal", "frozen dessert", "premium"],
   openGraph: {
     title: "The Sorbet Society",
@@ -35,11 +36,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${playfairDisplay.variable} ${inter.variable} antialiased`}
-      >
-        {/* Ambient glow effect */}
-        <div className="ambient-glow" aria-hidden="true" />
+      <body className={`${bodoniModa.variable} ${sora.variable}`}>
+        <div className="ambient-glow" />
         {children}
       </body>
     </html>

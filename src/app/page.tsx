@@ -1,162 +1,245 @@
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
-import OverlayText from "@/components/OverlayText";
-import ContentReveal from "../components/ContentReveal";
+import HeroOverlay from "@/components/HeroOverlay";
 
 export default function Home() {
   return (
     <SmoothScrollProvider>
       <main className="relative">
         {/* ═══════════════════════════════════════════════════════════════════
-            Hero Section — Flavor Detonation
-            The canvas is pinned for 300vh while the sequence plays
+            HERO SECTION — Flavor Detonation
+            The canvas is pinned for 300vh while the watermelon sequence plays.
+            Text overlay uses split-text animations for premium feel.
         ═══════════════════════════════════════════════════════════════════ */}
         <section id="hero" className="relative">
-          {/* Canvas Sequence */}
-          <FrameSequence />
-
-          {/* Overlay Text */}
-          <OverlayText />
+          <FrameSequence
+            frameCount={100}
+            framePath="/sequence/frame-"
+            uniqueId="hero-watermelon"
+          />
+          <HeroOverlay />
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            About Section — Post-Explosion Content
+            ABOUT SECTION — Post-Explosion Content
+            Frosted glass cards with staggered entrance animations.
         ═══════════════════════════════════════════════════════════════════ */}
-        <ContentReveal className="content-section relative z-20 min-h-screen border-t border-white/5">
-          <div className="mx-auto max-w-4xl text-center">
-            <h2 className="font-[family-name:var(--font-heading)] text-5xl md:text-7xl mb-12 leading-tight text-[--color-text-main]">
-              Crafted with
-              <span className="text-[--color-sorbet-pink] drop-shadow-[0_0_20px_rgba(188,71,73,0.3)]"> Passion</span>
+        <section className="section relative z-20">
+          <div className="section-intro mb-20">
+            <span className="label block mb-4">Our Philosophy</span>
+            <h2 className="display-section mb-8">
+              Crafted with <span className="text-accent">Passion</span>
             </h2>
-            <p className="font-[family-name:var(--font-body)] text-xl md:text-2xl leading-relaxed text-[--color-text-muted] opacity-80 max-w-2xl mx-auto mb-20">
-              Every scoop is a symphony of the finest fruits, hand-selected at peak ripeness and transformed into frozen perfection.
+            <p className="body-large mx-auto">
+              Every scoop is a symphony of the finest fruits, hand-selected at
+              peak ripeness and transformed into frozen perfection. No
+              shortcuts. No compromises. Just pure, explosive flavor.
             </p>
+          </div>
 
-            {/* Feature Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mt-16">
-              <div className="frosted-card rounded-2xl p-10">
-                <div className="text-6xl mb-6 filter drop-shadow-lg">🍓</div>
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl mb-4 text-[--color-text-main]">
-                  Pure Origin
-                </h3>
-                <p className="text-[--color-text-muted] text-base">
-                  Sourced from local farms at their absolute seasonal peak.
-                </p>
-              </div>
+          {/* Feature Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <div className="frost-card text-center">
+              <div className="text-5xl mb-6">🍓</div>
+              <h3 className="text-xl font-medium mb-3" style={{ color: "var(--color-text-hero)" }}>
+                Pure Origin
+              </h3>
+              <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+                Sourced from local farms at their absolute seasonal peak.
+              </p>
+            </div>
 
-              <div className="frosted-card rounded-2xl p-10">
-                <div className="text-6xl mb-6 filter drop-shadow-lg">❄️</div>
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl mb-4 text-[--color-text-main]">
-                  Arctic Chill
-                </h3>
-                <p className="text-[--color-text-muted] text-base">
-                  Flash-frozen to preserve cellular integrity and flavor profile.
-                </p>
-              </div>
+            <div className="frost-card text-center">
+              <div className="text-5xl mb-6">❄️</div>
+              <h3 className="text-xl font-medium mb-3" style={{ color: "var(--color-text-hero)" }}>
+                Arctic Chill
+              </h3>
+              <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+                Flash-frozen to preserve cellular integrity and flavor profile.
+              </p>
+            </div>
 
-              <div className="frosted-card rounded-2xl p-10 border-b-4 border-b-[--color-sorbet-pink]">
-                <div className="text-6xl mb-6 filter drop-shadow-lg">✨</div>
-                <h3 className="font-[family-name:var(--font-heading)] text-2xl mb-4 text-[--color-text-main]">
-                  Luxury Grade
-                </h3>
-                <p className="text-[--color-text-muted] text-base">
-                  Crafted for those who demand the pinnacle of frozen indulgence.
-                </p>
-              </div>
+            <div className="frost-card text-center" style={{ borderBottom: "3px solid var(--color-coral)" }}>
+              <div className="text-5xl mb-6">✨</div>
+              <h3 className="text-xl font-medium mb-3" style={{ color: "var(--color-text-hero)" }}>
+                Luxury Grade
+              </h3>
+              <p className="text-sm" style={{ color: "var(--color-text-muted)" }}>
+                Crafted for those who demand the pinnacle of indulgence.
+              </p>
             </div>
           </div>
-        </ContentReveal>
+        </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            Flavors Section
+            MANGO SEQUENCE — Second Scrollytelling Experience
+            120 frames of mango reveal, creating a layered narrative.
         ═══════════════════════════════════════════════════════════════════ */}
-        <ContentReveal className="content-section relative z-20 min-h-screen pt-32">
-          <div className="mx-auto max-w-7xl">
-            <h2 className="font-[family-name:var(--font-heading)] text-5xl md:text-8xl text-center mb-24 text-[--color-text-main]">
-              The <span className="text-[--color-sorbet-pink]">Collection</span>
+        <section id="mango-sequence" className="relative z-20">
+          <FrameSequence
+            frameCount={120}
+            framePath="/sequence2/frame-"
+            uniqueId="collection-mango"
+            showLoading={false}
+          />
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════════
+            FLAVORS SECTION — The Collection
+            Premium flavor cards with hover effects and accent colors.
+        ═══════════════════════════════════════════════════════════════════ */}
+        <section className="section relative z-30">
+          <div className="section-intro mb-16">
+            <span className="label block mb-4">The Collection</span>
+            <h2 className="display-section mb-8">
+              Signature <span className="text-accent">Flavors</span>
             </h2>
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-              {/* Flavor 1 */}
-              <div className="frosted-card group overflow-hidden rounded-3xl p-12 transition-all duration-700">
-                <div className="flex justify-between items-start mb-8">
-                  <span className="inline-block px-5 py-2 text-xs tracking-widest uppercase bg-[--color-sorbet-pink]/20 text-[--color-sorbet-pink] rounded-full font-bold">
-                    Signature
-                  </span>
-                  <div className="w-20 h-20 bg-[--color-sorbet-pink]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
-                </div>
-                <h3 className="font-[family-name:var(--font-heading)] text-3xl md:text-5xl mb-6 text-[--color-text-main]">
-                  Watermelon Wakeup
-                </h3>
-                <p className="text-[--color-text-muted] text-lg leading-relaxed mb-8">
-                  Sun-ripened watermelon essence, crisp mountain ice, and a refreshing whisper of garden-fresh mint.
-                </p>
-                <div className="h-1 w-0 bg-[--color-sorbet-pink] group-hover:w-full transition-all duration-700" />
-              </div>
+          <div className="flavor-grid">
+            {/* Watermelon */}
+            <div className="flavor-card coral">
+              <span
+                className="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase rounded-full mb-6"
+                style={{
+                  background: "rgba(231, 111, 81, 0.15)",
+                  color: "var(--color-coral)",
+                }}
+              >
+                Signature
+              </span>
+              <h3
+                className="text-3xl md:text-4xl font-medium mb-4"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontStyle: "italic",
+                  color: "var(--color-text-hero)",
+                }}
+              >
+                Watermelon Wakeup
+              </h3>
+              <p
+                className="text-base leading-relaxed"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Sun-ripened watermelon essence, crisp mountain ice, and a
+                refreshing whisper of garden-fresh mint. The taste of summer,
+                frozen in time.
+              </p>
+            </div>
 
-              {/* Flavor 2 */}
-              <div className="frosted-card group overflow-hidden rounded-3xl p-12">
-                <div className="flex justify-between items-start mb-8">
-                  <span className="inline-block px-5 py-2 text-xs tracking-widest uppercase bg-[--color-yellow-green]/20 text-[--color-yellow-green] rounded-full font-bold">
-                    Bestseller
-                  </span>
-                  <div className="w-20 h-20 bg-[--color-yellow-green]/10 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
-                </div>
-                <h3 className="font-[family-name:var(--font-heading)] text-3xl md:text-5xl mb-6 text-[--color-text-main]">
-                  Mango Sunrise
-                </h3>
-                <p className="text-[--color-text-muted] text-lg leading-relaxed mb-8">
-                  Alphonso mangoes from the tropics, blended with passion fruit and a clean citrus zest finish.
-                </p>
-                <div className="h-1 w-0 bg-[--color-yellow-green] group-hover:w-full transition-all duration-700" />
-              </div>
+            {/* Mango */}
+            <div className="flavor-card mango">
+              <span
+                className="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase rounded-full mb-6"
+                style={{
+                  background: "rgba(233, 196, 106, 0.15)",
+                  color: "var(--color-mango)",
+                }}
+              >
+                Bestseller
+              </span>
+              <h3
+                className="text-3xl md:text-4xl font-medium mb-4"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontStyle: "italic",
+                  color: "var(--color-text-hero)",
+                }}
+              >
+                Mango Sunrise
+              </h3>
+              <p
+                className="text-base leading-relaxed"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Alphonso mangoes from the tropics, blended with passion fruit
+                and a clean citrus zest finish. Pure tropical bliss.
+              </p>
+            </div>
+
+            {/* Mint */}
+            <div className="flavor-card mint">
+              <span
+                className="inline-block px-4 py-1.5 text-xs font-semibold tracking-widest uppercase rounded-full mb-6"
+                style={{
+                  background: "rgba(82, 183, 136, 0.15)",
+                  color: "var(--color-mint)",
+                }}
+              >
+                Limited Edition
+              </span>
+              <h3
+                className="text-3xl md:text-4xl font-medium mb-4"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontStyle: "italic",
+                  color: "var(--color-text-hero)",
+                }}
+              >
+                Arctic Mint
+              </h3>
+              <p
+                className="text-base leading-relaxed"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Cool peppermint infused with cucumber essence and a touch of
+                lime. The ultimate palate cleanser.
+              </p>
             </div>
           </div>
-        </ContentReveal>
+        </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            CTA Section
+            CTA SECTION
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="content-section relative z-20 py-48 text-center bg-transparent">
-          <div className="mx-auto max-w-4xl relative">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[500px] bg-[--color-sorbet-pink]/5 blur-[120px] rounded-full -z-10" />
-            <h2 className="font-[family-name:var(--font-heading)] text-6xl md:text-9xl mb-12 text-[--color-text-main]">
+        <section className="cta-section relative z-20">
+          <div className="max-w-3xl mx-auto">
+            <h2
+              className="display-section mb-6"
+              style={{ fontSize: "clamp(3rem, 8vw, 8rem)" }}
+            >
               Join the <br />
-              <span className="text-[--color-sorbet-pink] font-bold">Society</span>
+              <span className="text-accent">Society</span>
             </h2>
-            <p className="text-xl md:text-2xl text-[--color-text-muted] mb-16 max-w-xl mx-auto">
-              Unlock exclusive flavors and priority delivery for our limited collection runs.
+            <p
+              className="body-large mx-auto mb-12"
+              style={{ textAlign: "center" }}
+            >
+              Unlock exclusive flavors and priority delivery for our limited
+              collection runs. Be the first to taste perfection.
             </p>
-            <button className="group relative overflow-hidden px-16 py-7 bg-[--color-sorbet-pink] text-[--color-white] font-[family-name:var(--font-body)] font-bold text-xl tracking-widest rounded-full transition-all duration-500 hover:scale-110 hover:shadow-[0_0_50px_rgba(239,71,111,0.4)]">
-              <span className="relative z-10 uppercase">Indulge Now</span>
-              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 cubic-bezier(0.19, 1, 0.22, 1)" />
+            <button className="cta-button">
+              <span>Indulge Now</span>
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            Footer
+            FOOTER
         ═══════════════════════════════════════════════════════════════════ */}
-        <footer className="relative z-20 border-t border-[--color-text-muted] py-12">
-          <div className="mx-auto max-w-6xl px-8">
-            <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-              <div className="font-[family-name:var(--font-heading)] text-2xl text-[--color-text-main]">
-                The Sorbet Society
-              </div>
-              <div className="flex gap-8 text-sm text-[--color-text-accent]">
-                <a href="#" className="hover:text-[--color-text-main] transition-colors">
-                  Instagram
-                </a>
-                <a href="#" className="hover:text-[--color-text-main] transition-colors">
-                  Twitter
-                </a>
-                <a href="#" className="hover:text-[--color-text-main] transition-colors">
-                  Contact
-                </a>
-              </div>
-              <div className="text-sm text-[--color-text-muted] opacity-40">
-                © 2026 The Sorbet Society. All rights reserved.
-              </div>
+        <footer className="footer">
+          <div className="footer-inner">
+            <div className="footer-logo">The Sorbet Society</div>
+            <div className="footer-links">
+              <a href="#">Instagram</a>
+              <a href="#">Twitter</a>
+              <a href="#">Contact</a>
+            </div>
+            <div className="footer-copy">
+              © 2026 The Sorbet Society. All rights reserved.
             </div>
           </div>
         </footer>

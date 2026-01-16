@@ -6,14 +6,23 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FRAME_COUNT = 100;
-const FRAME_PATH = "/sequence/frame-";
-
 interface FrameSequenceProps {
+  frameCount: number;
+  framePath: string;
+  uniqueId: string;
   className?: string;
+  pinDistance?: string;
+  showLoading?: boolean;
 }
 
-export default function FrameSequence({ className = "" }: FrameSequenceProps) {
+export default function FrameSequence({
+  frameCount,
+  framePath,
+  uniqueId,
+  className = "",
+  pinDistance = "300%",
+  showLoading = true,
+}: FrameSequenceProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
@@ -30,20 +39,20 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const frameNum = String(index + 1).padStart(3, "0");
-        img.src = `${FRAME_PATH}${frameNum}.jpg`;
+        img.src = `${framePath}${frameNum}.jpg`;
 
         img.onload = () => {
           loadedCount++;
-          setLoadingProgress(Math.round((loadedCount / FRAME_COUNT) * 100));
+          setLoadingProgress(Math.round((loadedCount / frameCount) * 100));
           resolve(img);
         };
 
-        img.onerror = () => reject(new Error(`Failed to load frame ${index}`));
+        img.onerror = () => reject(new Error(`Failed to load frame ${index} at ${img.src}`));
       });
     };
 
     // Load all images in parallel
-    const loadPromises = Array.from({ length: FRAME_COUNT }, (_, i) =>
+    const loadPromises = Array.from({ length: frameCount }, (_, i) =>
       loadImage(i)
     );
 
@@ -53,9 +62,9 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
       imagesRef.current = images;
       setIsLoaded(true);
     } catch (error) {
-      console.error("Error preloading images:", error);
+      console.error(`Error preloading images for ${uniqueId}:`, error);
     }
-  }, []);
+  }, [frameCount, framePath, uniqueId]);
 
   // Draw frame to canvas with "cover" behavior
   const drawFrame = useCallback((frameIndex: number) => {
@@ -65,12 +74,11 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
 
     if (!canvas || !ctx || images.length === 0) return;
 
-    const clampedIndex = Math.min(Math.max(0, frameIndex), FRAME_COUNT - 1);
+    const clampedIndex = Math.min(Math.max(0, frameIndex), frameCount - 1);
     const img = images[clampedIndex];
 
     if (!img) return;
 
-    // Use window dimensions for canvas size to ensure it fills the viewport
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
 
@@ -79,37 +87,31 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
       canvas.height = viewportHeight;
     }
 
-    // Calculate "cover" dimensions
     const imgRatio = img.width / img.height;
     const canvasRatio = canvas.width / canvas.height;
 
     let drawWidth, drawHeight, offsetX, offsetY;
 
     if (imgRatio > canvasRatio) {
-      // Image is wider than canvas
       drawHeight = canvas.height;
       drawWidth = canvas.height * imgRatio;
       offsetX = (canvas.width - drawWidth) / 2;
       offsetY = 0;
     } else {
-      // Image is taller than canvas
       drawWidth = canvas.width;
       drawHeight = canvas.width / imgRatio;
       offsetX = 0;
       offsetY = (canvas.height - drawHeight) / 2;
     }
 
-    // Clear and draw with cover logic
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
     currentFrameRef.current = clampedIndex;
-  }, []);
+  }, [frameCount]);
 
-  // Initialize and setup ScrollTrigger
   useEffect(() => {
     preloadImages();
     
-    // Add resize listener to update canvas
     const handleResize = () => {
       drawFrame(currentFrameRef.current);
     };
@@ -127,17 +129,16 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
     // Draw first frame
     drawFrame(0);
 
-    // Create animation object
     const frameObj = { frame: 0 };
 
-    // Setup ScrollTrigger for Sequence Scrubbing
     const scrubTrigger = gsap.to(frameObj, {
-      frame: FRAME_COUNT - 1,
+      frame: frameCount - 1,
       ease: "none",
       scrollTrigger: {
         trigger: container,
+        id: `${uniqueId}-scrub`,
         start: "top top",
-        end: "+=300%",
+        end: `+=${pinDistance}`,
         pin: true,
         scrub: 0.5,
         anticipatePin: 1,
@@ -150,7 +151,6 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
       },
     });
 
-    // Setup ScrollTrigger for Hero Exit Transition (Awwwards Style Zoom Out)
     const exitTrigger = gsap.fromTo(
       canvasRef.current,
       { scale: 1, opacity: 1 },
@@ -161,36 +161,36 @@ export default function FrameSequence({ className = "" }: FrameSequenceProps) {
         ease: "power2.inOut",
         scrollTrigger: {
           trigger: container,
-          start: "bottom bottom", // When user starts leaves the sequence pin
+          id: `${uniqueId}-exit`,
+          start: "bottom bottom",
           end: "bottom center",
           scrub: true,
         },
       }
     );
 
-    // Cleanup
     return () => {
-      scrubTrigger.scrollTrigger?.kill();
+      ScrollTrigger.getById(`${uniqueId}-scrub`)?.kill();
+      ScrollTrigger.getById(`${uniqueId}-exit`)?.kill();
       scrubTrigger.kill();
-      exitTrigger.scrollTrigger?.kill();
       exitTrigger.kill();
     };
-  }, [isLoaded, drawFrame]);
+  }, [isLoaded, drawFrame, frameCount, uniqueId, pinDistance]);
 
   return (
     <>
-      {/* Loading overlay */}
-      <div className={`loading-overlay ${isLoaded ? "hidden" : ""}`}>
-        <span className="loading-text">Loading Experience</span>
-        <div className="loading-bar">
-          <div
-            className="loading-progress"
-            style={{ width: `${loadingProgress}%` }}
-          />
+      {showLoading && (
+        <div className={`loading-overlay ${isLoaded ? "hidden" : ""}`}>
+          <span className="loading-text">Loading Experience</span>
+          <div className="loading-bar">
+            <div
+              className="loading-progress"
+              style={{ width: `${loadingProgress}%` }}
+            />
+          </div>
         </div>
-      </div>
+      )}
 
-      {/* Sequence container */}
       <div ref={containerRef} className={`sequence-container ${className}`}>
         <canvas ref={canvasRef} className="sequence-canvas" />
       </div>
