@@ -8,105 +8,113 @@ import SplitType from "split-type";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * MangoOverlay — Second Sequence Editorial Treatment
+ * MangoOverlay — Awwwards-Level Kinetic Editorial V2
  * 
  * Features:
- * - Asymmetric right-aligned layout (contrasting with hero's left)
- * - Split-text animations synced to scroll progress
- * - Narrative storytelling through scroll
+ * - Floating Typography: Words that move with scroll momentum
+ * - Liquid Masking: Text appears to "splash" into view
+ * - High-Contrast Editorial: Sharp typography, no muddy overlays
+ * - Interactive Parallax: Elements respond differently to scroll speed
  */
 export default function MangoOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const subtitleRef = useRef<HTMLParagraphElement>(null);
-  const lineRef = useRef<HTMLDivElement>(null);
-  const revealTextRef = useRef<HTMLParagraphElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const detailRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
-    const title = titleRef.current;
+    if (!container) return;
 
-    if (!container || !title) return;
-
-    const splitTitle = new SplitType(title, {
-      types: "words,chars",
+    // Split headline for character-level control
+    const splitTitle = new SplitType(headlineRef.current!, {
+      types: "chars,words",
       tagName: "span",
     });
 
     const ctx = gsap.context(() => {
-      // Master timeline controlled by scroll
-      const tl = gsap.timeline({
+      // 1. Entrance timeline
+      const entranceTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#mango-sequence",
-          start: "top top",
-          end: "+=200%", // Two-thirds through the sequence
-          scrub: 1,
+          start: "top bottom",
+          end: "top top",
+          scrub: true,
         },
       });
 
-      // Label fades in first
-      tl.fromTo(
-        labelRef.current,
-        { opacity: 0, x: 50 },
-        { opacity: 1, x: 0, duration: 0.3 },
+      entranceTl.fromTo(
+        detailRef.current,
+        { opacity: 0, x: -50 },
+        { opacity: 1, x: 0 },
         0
       );
 
-      // Characters reveal with stagger
-      tl.fromTo(
+      // 2. Main Scroll Narrative
+      const masterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: "#mango-sequence",
+          start: "top top",
+          end: "+=250%",
+          scrub: 1.5, // Smoother follow for "luxury" feel
+        },
+      });
+
+      // Headline creates a "fan" effect as you scroll
+      masterTl.fromTo(
         splitTitle.chars,
         { 
           opacity: 0, 
-          y: 80,
-          rotateY: 90,
+          scale: 0.5,
+          y: 100,
+          rotateX: -120,
+          perspective: 1000,
         },
         {
           opacity: 1,
+          scale: 1,
           y: 0,
-          rotateY: 0,
-          duration: 0.5,
-          stagger: 0.02,
+          rotateX: 0,
+          stagger: {
+            each: 0.05,
+            from: "center",
+          },
+          ease: "power3.out",
         },
-        0.1
+        0
       );
 
-      // Line grows
-      tl.fromTo(
-        lineRef.current,
-        { scaleX: 0 },
-        { scaleX: 1, duration: 0.4 },
-        0.3
-      );
-
-      // Subtitle fades
-      tl.fromTo(
-        subtitleRef.current,
-        { opacity: 0, y: 30 },
-        { opacity: 1, y: 0, duration: 0.3 },
-        0.4
-      );
-
-      // Reveal text appears at climax
-      tl.fromTo(
-        revealTextRef.current,
-        { opacity: 0, scale: 0.9 },
-        { opacity: 1, scale: 1, duration: 0.3 },
-        0.6
-      );
-
-      // Exit animation - everything fades
-      tl.to(
-        container,
+      // Detail text moves in opposition (Counter-parallax)
+      masterTl.to(
+        detailRef.current,
         {
-          opacity: 0,
-          y: -80,
-          scale: 0.95,
-          filter: "blur(8px)",
-          duration: 0.4,
+          y: -150,
+          opacity: 0.5,
+          duration: 1,
         },
+        0.5
+      );
+
+      // Stats reveal at peak splash
+      masterTl.fromTo(
+        statsRef.current?.children || [],
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, stagger: 0.2, duration: 0.5 },
         0.8
       );
+
+      // 3. Crisp Fade Out (NO BLUR as per user request)
+      gsap.to(container, {
+        opacity: 0,
+        y: -100,
+        scrollTrigger: {
+          trigger: "#mango-sequence",
+          start: "bottom center",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
     }, container);
 
     return () => {
@@ -118,76 +126,53 @@ export default function MangoOverlay() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-20 pointer-events-none flex items-center justify-end"
-      style={{ 
-        padding: "clamp(2rem, 5vw, 6rem)",
-        opacity: 0,
-      }}
+      className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-center"
+      style={{ padding: "clamp(2rem, 8vw, 10rem)" }}
     >
+      {/* Upper Editorial Detail */}
       <div 
-        className="max-w-[50vw] flex flex-col gap-3 text-right"
-        style={{ perspective: "1200px" }}
+        ref={detailRef}
+        className="absolute top-[15%] left-[10%] opacity-0"
       >
-        {/* Label */}
-        <span
-          ref={labelRef}
-          className="label"
-          style={{ opacity: 0 }}
-        >
-          Chapter Two
+        <span className="label text-mango !text-[10px] tracking-[0.5em] mb-4 block">
+          Seasonal Selection — Batch 07
         </span>
+        <p className="font-display italic text-2xl text-text-hero">
+          "The heart of the tropics,<br />captured in ice."
+        </p>
+      </div>
 
-        {/* Main Title */}
-        <h2
-          ref={titleRef}
-          className="display-section text-mango"
+      {/* Center Kinetic Headline */}
+      <div className="w-full text-center">
+        <h2 
+          ref={headlineRef}
+          className="display-hero !text-mango !italic !font-bold"
           style={{ 
-            fontSize: "clamp(3rem, 10vw, 10rem)",
-            transformStyle: "preserve-3d",
+            fontSize: "clamp(4rem, 15vw, 18rem)",
+            lineHeight: 0.8,
           }}
         >
-          Tropical<br />Paradise
+          Golden<br />Sunrise
         </h2>
+      </div>
 
-        {/* Gold Line */}
-        <div
-          ref={lineRef}
-          className="h-[2px] ml-auto my-3"
-          style={{
-            width: "150px",
-            background: "linear-gradient(90deg, transparent, var(--color-mango-bright), var(--color-mango))",
-            transformOrigin: "right center",
-          }}
-        />
-
-        {/* Subtitle */}
-        <p
-          ref={subtitleRef}
-          className="body-large ml-auto"
-          style={{ 
-            opacity: 0,
-            maxWidth: "35ch",
-            textAlign: "right",
-          }}
-        >
-          From the heart of the tropics comes
-          a burst of golden sunshine.
-        </p>
-
-        {/* Climax Reveal Text */}
-        <p
-          ref={revealTextRef}
-          className="mt-6 font-medium"
-          style={{ 
-            opacity: 0,
-            color: "var(--color-mango-bright)",
-            fontSize: "clamp(1rem, 2vw, 1.5rem)",
-            letterSpacing: "0.3em",
-            textTransform: "uppercase",
-          }}
-        >
-          Mango Sunrise
-        </p>
+      {/* Bottom Stats Grid */}
+      <div 
+        ref={statsRef}
+        className="absolute bottom-[15%] right-[10%] flex gap-12 text-right"
+      >
+        <div className="flex flex-col gap-1">
+          <span className="label !text-[8px] !text-text-muted">Sugar Level</span>
+          <span className="text-2xl font-display text-mango">14.2%</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="label !text-[8px] !text-text-muted">Texture Index</span>
+          <span className="text-2xl font-display text-mango">Silky</span>
+        </div>
+        <div className="flex flex-col gap-1">
+          <span className="label !text-[8px] !text-text-muted">Chilling Time</span>
+          <span className="text-2xl font-display text-mango">48 Hours</span>
+        </div>
       </div>
     </div>
   );

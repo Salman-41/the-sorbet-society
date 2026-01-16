@@ -13,6 +13,7 @@ interface FrameSequenceProps {
   className?: string;
   pinDistance?: string;
   showLoading?: boolean;
+  exitType?: "blur" | "fade" | "none";
 }
 
 export default function FrameSequence({
@@ -22,6 +23,7 @@ export default function FrameSequence({
   className = "",
   pinDistance = "300%",
   showLoading = true,
+  exitType = "blur",
 }: FrameSequenceProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,6 +34,7 @@ export default function FrameSequence({
 
   // Preload all images
   const preloadImages = useCallback(async () => {
+    const isMounted = { current: true };
     const images: HTMLImageElement[] = [];
     let loadedCount = 0;
 
@@ -42,6 +45,7 @@ export default function FrameSequence({
         img.src = `${framePath}${frameNum}.jpg`;
 
         img.onload = () => {
+          if (!isMounted.current) return;
           loadedCount++;
           setLoadingProgress(Math.round((loadedCount / frameCount) * 100));
           resolve(img);
@@ -58,12 +62,19 @@ export default function FrameSequence({
 
     try {
       const loadedImages = await Promise.all(loadPromises);
+      if (!isMounted.current) return;
       images.push(...loadedImages);
       imagesRef.current = images;
       setIsLoaded(true);
     } catch (error) {
-      console.error(`Error preloading images for ${uniqueId}:`, error);
+      if (isMounted.current) {
+        console.error(`Error preloading images for ${uniqueId}:`, error);
+      }
     }
+
+    return () => {
+      isMounted.current = false;
+    };
   }, [frameCount, framePath, uniqueId]);
 
   // Draw frame to canvas with "cover" behavior
@@ -110,14 +121,17 @@ export default function FrameSequence({
   }, [frameCount]);
 
   useEffect(() => {
-    preloadImages();
+    const cancelPreload = preloadImages();
     
     const handleResize = () => {
       drawFrame(currentFrameRef.current);
     };
     
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      cancelPreload.then(cleanup => cleanup?.());
+    };
   }, [preloadImages, drawFrame]);
 
   useEffect(() => {
@@ -151,29 +165,33 @@ export default function FrameSequence({
       },
     });
 
-    const exitTrigger = gsap.fromTo(
-      canvasRef.current,
-      { scale: 1, opacity: 1 },
-      {
-        scale: 0.8,
-        opacity: 0.3,
-        filter: "blur(20px)",
-        ease: "power2.inOut",
-        scrollTrigger: {
-          trigger: container,
-          id: `${uniqueId}-exit`,
-          start: "bottom bottom",
-          end: "bottom center",
-          scrub: true,
-        },
-      }
-    );
+    // Only add exit animation if exitType is not "none"
+    let exitTrigger: gsap.core.Tween | null = null;
+    if (exitType !== "none") {
+      exitTrigger = gsap.fromTo(
+        canvasRef.current,
+        { scale: 1, opacity: 1, filter: "none" },
+        {
+          scale: exitType === "blur" ? 0.8 : 1,
+          opacity: 0,
+          filter: exitType === "blur" ? "blur(30px)" : "none",
+          ease: "power2.inOut",
+          scrollTrigger: {
+            trigger: container,
+            id: `${uniqueId}-exit`,
+            start: "bottom bottom",
+            end: "bottom top",
+            scrub: true,
+          },
+        }
+      );
+    }
 
     return () => {
       ScrollTrigger.getById(`${uniqueId}-scrub`)?.kill();
       ScrollTrigger.getById(`${uniqueId}-exit`)?.kill();
       scrubTrigger.kill();
-      exitTrigger.kill();
+      exitTrigger?.kill();
     };
   }, [isLoaded, drawFrame, frameCount, uniqueId, pinDistance]);
 

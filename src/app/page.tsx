@@ -1,22 +1,33 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
 import HeroOverlay from "@/components/HeroOverlay";
 import MangoOverlay from "@/components/MangoOverlay";
 
 export default function Home() {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) return <div className="bg-deep-sea min-h-screen" />;
+
   return (
     <SmoothScrollProvider>
       <main className="relative">
+        {/* ... existing content ... */}
         {/* ═══════════════════════════════════════════════════════════════════
             HERO SECTION — Flavor Detonation
-            The canvas is pinned for 300vh while the watermelon sequence plays.
-            Text overlay uses split-text animations for premium feel.
         ═══════════════════════════════════════════════════════════════════ */}
         <section id="hero" className="relative">
           <FrameSequence
             frameCount={100}
             framePath="/sequence/frame-"
             uniqueId="hero-watermelon"
+            exitType="fade" // Cleaner than blur for hero -> content
           />
           <HeroOverlay />
         </section>
@@ -77,11 +88,16 @@ export default function Home() {
             Dramatic gradient fade before the mango sequence
         ═══════════════════════════════════════════════════════════════════ */}
         <section 
-          className="relative z-20 h-[50vh]"
+          className="relative z-20 h-[50vh] flex items-center justify-center"
           style={{
             background: "linear-gradient(180deg, var(--color-deep-sea) 0%, var(--color-teal-dark) 100%)",
           }}
-        />
+        >
+          <div className="flex flex-col items-center gap-4 opacity-30">
+            <span className="label !text-[10px]">Scroll to Reveal</span>
+            <div className="w-[1px] h-20 bg-gradient-to-b from-teal-mid to-transparent" />
+          </div>
+        </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
             MANGO SEQUENCE — Second Scrollytelling Experience
@@ -93,6 +109,7 @@ export default function Home() {
             framePath="/sequence2/frame-"
             uniqueId="collection-mango"
             showLoading={false}
+            exitType="none" // Keep it crisp for the flavors section
           />
           <MangoOverlay />
         </section>
