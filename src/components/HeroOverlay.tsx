@@ -18,7 +18,7 @@ export default function HeroOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
   const pureRef = useRef<HTMLDivElement>(null);
   const flavorRef = useRef<HTMLDivElement>(null);
-  const markersRef = useRef<HTMLDivElement>(null);
+  const locationRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -31,40 +31,46 @@ export default function HeroOverlay() {
     const ctx = gsap.context(() => {
       // 1. INITIAL STATE
       gsap.set([splitPure.chars, splitFlavor.chars], { 
-        yPercent: 100,
-        rotateX: -90,
-        opacity: 0 
+        yPercent: 120,
+        rotateX: -110,
+        opacity: 0,
+        scale: 0.8
       });
+      gsap.set(".location-mask", { scaleX: 0 });
       gsap.set(".marker-line", { scaleX: 0 });
-      gsap.set(".marker-text", { opacity: 0, y: 10 });
+      gsap.set(".marker-text", { opacity: 0, y: 15 });
+      gsap.set(".marker-item", { opacity: 0 });
 
       // 2. ENTRANCE TIMELINE (On Load)
-      const entranceTl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.5 }});
+      const entranceTl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.8 }});
 
       entranceTl
+        .to(".marker-item", { opacity: 1, duration: 0.5 }, 0.2)
         .to(splitPure.chars, {
           yPercent: 0,
           rotateX: 0,
           opacity: 1,
-          stagger: 0.03,
-        }, 0.2)
+          scale: 1,
+          stagger: { each: 0.04, from: "start" },
+        }, 0.3)
         .to(splitFlavor.chars, {
           yPercent: 0,
           rotateX: 0,
           opacity: 1,
-          stagger: -0.03, // Stagger from the end for flavor
-        }, 0.3)
-        .to(".marker-line", { scaleX: 1, stagger: 0.1 }, 0.5)
-        .to(".marker-text", { opacity: 1, y: 0, stagger: 0.1 }, 0.7);
+          scale: 1,
+          stagger: { each: 0.04, from: "end" },
+        }, 0.4)
+        .to(".location-mask", { scaleX: 1, duration: 1.2 }, 0.7)
+        .to(".marker-line", { scaleX: 1, stagger: 0.1, duration: 1 }, 0.8)
+        .to(".marker-text", { opacity: 1, y: 0, stagger: 0.05, duration: 1 }, 1.0);
 
       // 3. EXIT TIMELINE (Scroll-Bound)
-      // Closes well before the hero section (300vh) ends
       const exitTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#hero",
           start: "top top",
-          end: "50% top", // Ends at 150vh, sequence continues solo
-          scrub: 1,
+          end: "60% top",
+          scrub: 1.2,
           onLeave: () => gsap.set(container, { visibility: "hidden" }),
           onEnterBack: () => gsap.set(container, { visibility: "visible" }),
         }
@@ -72,18 +78,26 @@ export default function HeroOverlay() {
 
       exitTl
         .to(splitPure.chars, { 
-          yPercent: -100, 
-          rotateX: 45, 
+          yPercent: -120, 
+          rotateX: 60, 
           opacity: 0, 
-          stagger: 0.02 
+          scale: 1.1,
+          stagger: { each: 0.02, from: "start" }
         }, 0)
         .to(splitFlavor.chars, { 
-          yPercent: -100, 
-          rotateX: 45, 
+          yPercent: -120, 
+          rotateX: 60, 
           opacity: 0, 
-          stagger: -0.02 
+          scale: 1.1,
+          stagger: { each: 0.02, from: "end" }
         }, 0.05)
-        .to(".marker-item", { opacity: 0, y: -20, stagger: 0.05 }, 0);
+        .to(".location-mask", { opacity: 0, y: -20 }, 0)
+        .to(".marker-item", { 
+          opacity: 0, 
+          y: -40, 
+          scale: 0.9,
+          stagger: 0.05 
+        }, 0);
 
     }, container);
 
@@ -97,46 +111,91 @@ export default function HeroOverlay() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-between p-[4vw]"
+      className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-between p-[4vw] pt-[12vw] md:pt-[10vw]"
     >
-      {/* Top Section: "PURE" + Editorial Markers */}
+      {/* Top Section */}
       <div className="flex justify-between items-start w-full">
-        <div className="marker-item text-left">
-          <div className="marker-line h-px w-12 bg-accent origin-left mb-2" />
-          <p className="marker-text text-[10px] uppercase tracking-[0.3em] text-accent font-medium">
-            Origin: Organic Valleys
-          </p>
-          <p className="marker-text text-[10px] uppercase tracking-[0.3em] text-text-muted mt-1">
-            Batch No. 882-FS
-          </p>
+        {/* Top-Left: Technical Data + Frame */}
+        <div className="marker-item text-left relative">
+          <div className="absolute -top-2 -left-2 text-accent/50 text-[12px] font-light">+</div >
+          <div className="marker-line h-px w-16 bg-accent/40 origin-left mb-3" />
+          
+          <div className="flex items-center gap-2 mb-2">
+            <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+            <p className="marker-text text-[10px] uppercase tracking-[0.4em] text-accent font-bold">
+              Pure Source
+            </p>
+          </div>
+
+          <div ref={locationRef} className="relative overflow-hidden pl-3 border-l border-white/10">
+            <p className="marker-text text-[9px] uppercase tracking-[0.2em] text-text-muted mb-1 font-mono">
+              Lot: #SC2026-X
+            </p>
+            <p className="marker-text text-[11px] uppercase tracking-[0.3em] text-text-hero">
+              Amalfi Coast [IT]
+            </p>
+            <div className="location-mask absolute inset-0 bg-accent/20 origin-left" />
+          </div>
         </div>
 
-        <div ref={pureRef} className="overflow-hidden">
-          <h2 className="text-[12vw] font-display uppercase leading-none tracking-tighter text-text-hero">
-            Pure
-          </h2>
+        {/* Top-Right: Hero Word */}
+        <div className="flex items-start gap-[3vw]">
+          <div className="marker-item mt-4 text-right flex flex-col items-end">
+             <div className="flex items-center gap-2">
+               <span className="text-accent/50 text-[10px]">+</span>
+             </div>
+             <div className="marker-line h-px w-24 bg-white/10 mt-2" />
+          </div>
+          <div ref={pureRef} className="overflow-visible px-[2vw] py-[2vw] -m-[2vw]">
+            <h2 
+              className="text-[14vw] font-display uppercase leading-[0.8] tracking-tighter text-text-hero"
+              style={{ paddingLeft: "15px" }}
+            >
+              Pure
+            </h2>
+          </div>
         </div>
       </div>
 
-      {/* Middle Spacer - allowing the detonation to breathe */}
+      {/* Middle Spacer */}
       <div className="flex-1" />
 
-      {/* Bottom Section: "FLAVOR" + CTA Hint */}
+      {/* Bottom Section */}
       <div className="flex justify-between items-end w-full">
-        <div ref={flavorRef} className="overflow-hidden">
-          <h1 className="text-[18vw] font-display italic leading-[0.7] tracking-tighter text-accent">
+        {/* Bottom-Left: Main Hero Word */}
+        <div 
+          ref={flavorRef} 
+          className="overflow-visible px-[4vw] py-[4vw] -m-[4vw]"
+        >
+          <h1 
+            className="text-[20vw] font-display italic leading-[0.6] tracking-tighter text-accent"
+            style={{ paddingRight: "40px", paddingBottom: "20px" }}
+          >
             Flavor
           </h1>
         </div>
 
-        <div className="marker-item text-right pb-[2vw]">
-          <p className="marker-text text-[10px] uppercase tracking-[0.3em] text-text-muted mb-1">
-            Temp: -18°C
-          </p>
-          <p className="marker-text text-[10px] uppercase tracking-[0.3em] text-accent font-medium">
-            Grade: A++
-          </p>
-          <div className="marker-line h-px w-12 bg-accent origin-right mt-2 ml-auto" />
+        {/* Bottom-Right: Technical Stats */}
+        <div className="marker-item text-right pb-[4vw] relative">
+          <div className="absolute -bottom-2 -right-2 text-accent/50 text-[12px] font-light">+</div >
+          
+          <div className="flex flex-col items-end gap-1 border-r border-accent/30 pr-3 mr-1">
+            <div className="flex items-center gap-3">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-text-muted">Stability</span>
+              <span className="text-[11px] font-mono text-text-hero">99.2%</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-[9px] uppercase tracking-[0.2em] text-text-muted">Temp</span>
+              <span className="text-[11px] font-mono text-accent">-18.4°C</span>
+            </div>
+          </div>
+
+          <div className="mt-4">
+            <p className="marker-text text-[10px] uppercase tracking-[0.5em] text-accent font-bold">
+              Grade: A++
+            </p>
+            <div className="marker-line h-px w-16 bg-accent origin-right mt-2 ml-auto" />
+          </div>
         </div>
       </div>
     </div>

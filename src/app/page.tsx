@@ -9,6 +9,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import HeroOverlay from "@/components/HeroOverlay";
 import KineticHeader from "@/components/KineticHeader";
 import CustomCursor from "@/components/CustomCursor";
+import Navbar from "@/components/Navbar";
 
 export default function Home() {
   const [isMounted, setIsMounted] = useState(false);
@@ -22,6 +23,7 @@ export default function Home() {
   return (
     <SmoothScrollProvider>
       <ScrollProgress />
+      <Navbar />
       <CustomCursor />
       <main className="relative">
         {/* ═══════════════════════════════════════════════════════════════════
@@ -52,7 +54,15 @@ export default function Home() {
         {/* ═══════════════════════════════════════════════════════════════════
             ABOUT SECTION — Philosophy
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="section relative z-20">
+        <section id="philosophy" className="section relative z-20">
+          <div className="absolute top-[10vw] left-[4vw] pointer-events-none hidden md:block">
+            <ScrollReveal delay={400}>
+              <div className="text-accent/30 text-[12px] font-light mb-2">+</div>
+              <p className="text-[10px] uppercase tracking-[0.4em] text-accent/60">Research & Dev</p>
+              <p className="text-[9px] font-mono text-text-muted mt-1 uppercase">Ver: 2.0.4-B</p>
+            </ScrollReveal>
+          </div>
+
           <KineticHeader 
             title="Crafted with Passion"
             subtitle="Our Philosophy"
@@ -176,7 +186,7 @@ export default function Home() {
         {/* ═══════════════════════════════════════════════════════════════════
             FLAVORS SECTION — The Collection
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="section relative z-30">
+        <section id="collection" className="section relative z-30">
           <KineticHeader 
             title="Signature Flavors"
             subtitle="The Collection"
@@ -321,9 +331,9 @@ export default function Home() {
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            CTA SECTION
+            CTA SECTION — Final Impulse
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="cta-section relative z-20">
+        <section id="join" className="section relative z-40 bg-deep-sea">
           <div className="max-w-3xl mx-auto">
             <h2
               className="display-section mb-6"
