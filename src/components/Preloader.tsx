@@ -167,6 +167,8 @@ export default function Preloader({ onComplete }: PreloaderProps) {
     return () => {
       window.removeEventListener("resize", handleResize);
       playTimeline.kill();
+      // Aggressive memory cleanup: clear image references
+      imagesRef.current = [];
     };
   }, [isImagesLoaded, drawFrame, onComplete]);
 

@@ -45,59 +45,104 @@ export default function HeroOverlay() {
       const entranceTl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.8 }});
 
       entranceTl
-        .to(".marker-item", { opacity: 1, duration: 0.5 }, 0.2)
+        .to(".marker-item", { autoAlpha: 1, duration: 0.5 }, 0.2)
         .to(splitPure.chars, {
           yPercent: 0,
           rotateX: 0,
-          opacity: 1,
+          autoAlpha: 1,
           scale: 1,
           stagger: { each: 0.04, from: "start" },
         }, 0.3)
         .to(splitFlavor.chars, {
           yPercent: 0,
           rotateX: 0,
-          opacity: 1,
+          autoAlpha: 1,
           scale: 1,
           stagger: { each: 0.04, from: "end" },
         }, 0.4)
         .to(".location-mask", { scaleX: 1, duration: 1.2 }, 0.7)
         .to(".marker-line", { scaleX: 1, stagger: 0.1, duration: 1 }, 0.8)
-        .to(".marker-text", { opacity: 1, y: 0, stagger: 0.05, duration: 1 }, 1.0);
+        .to(".marker-text", { autoAlpha: 1, y: 0, stagger: 0.05, duration: 1 }, 1.0);
 
-      // 3. EXIT TIMELINE (Scroll-Bound)
+      // 3. EXIT TIMELINE (Explosion synchronized with Sequence Frames)
       const exitTl = gsap.timeline({
         scrollTrigger: {
           trigger: "#hero",
           start: "top top",
-          end: "60% top",
-          scrub: 1.2,
+          end: "+=300%",
+          scrub: 0.5,
           onLeave: () => gsap.set(container, { visibility: "hidden" }),
           onEnterBack: () => gsap.set(container, { visibility: "visible" }),
         }
       });
 
-      exitTl
-        .to(splitPure.chars, { 
-          yPercent: -120, 
-          rotateX: 60, 
-          opacity: 0, 
-          scale: 1.1,
-          stagger: { each: 0.02, from: "start" }
-        }, 0)
-        .to(splitFlavor.chars, { 
-          yPercent: -120, 
-          rotateX: 60, 
-          opacity: 0, 
-          scale: 1.1,
-          stagger: { each: 0.02, from: "end" }
-        }, 0.05)
-        .to(".location-mask", { opacity: 0, y: -20 }, 0)
-        .to(".marker-item", { 
-          opacity: 0, 
-          y: -40, 
-          scale: 0.9,
-          stagger: 0.05 
-        }, 0);
+      const blastRadius = 500;
+      const rotateMax = 360;
+      const scaleMax = 5;
+
+      gsap.set([splitPure.chars, splitFlavor.chars], { 
+        willChange: "transform, opacity",
+        force3D: true
+      });
+
+      // Pure chars explosion
+      splitPure.chars?.forEach((char, i) => {
+        const randomX = (Math.random() - 0.5) * blastRadius * 1.5; // Slightly reduced multiplier
+        const randomY = (Math.random() - 0.5) * blastRadius * 2;
+        const randomRotation = (Math.random() - 0.5) * rotateMax;
+        const randomZ = Math.random() * 600;
+        
+        exitTl.to(char, {
+          x: randomX,
+          y: randomY,
+          z: randomZ,
+          rotation: randomRotation,
+          rotationX: randomRotation * 0.5,
+          autoAlpha: 0,
+          scale: scaleMax * (0.8 + Math.random()),
+          filter: "blur(8px)",
+          duration: 75,
+          ease: "power2.in",
+          overwrite: "auto",
+          immediateRender: false
+        }, 15);
+      });
+
+      // Flavor chars explosion
+      splitFlavor.chars?.forEach((char, i) => {
+        const randomX = (Math.random() - 0.5) * blastRadius * 2;
+        const randomY = (Math.random() - 0.5) * blastRadius * 2;
+        const randomRotation = (Math.random() - 0.5) * rotateMax;
+        const randomZ = Math.random() * 600;
+
+        exitTl.to(char, {
+          x: randomX,
+          y: randomY,
+          z: randomZ,
+          rotation: randomRotation,
+          rotationX: randomRotation * 0.5,
+          autoAlpha: 0,
+          scale: scaleMax * (0.8 + Math.random()),
+          filter: "blur(8px)", 
+          duration: 75, 
+          ease: "power2.in",
+          overwrite: "auto",
+          immediateRender: false
+        }, 15);
+      });
+
+      // Marker elements blow away
+      exitTl.to(".marker-item", {
+        x: (i) => (i % 2 === 0 ? -blastRadius : blastRadius),
+        y: (i) => (i < 2 ? -blastRadius : blastRadius),
+        autoAlpha: 0,
+        rotate: (i) => (i % 2 === 0 ? -90 : 90),
+        scale: 0.2,
+        duration: 40,
+        stagger: 0.5,
+        ease: "power2.in"
+      }, 10);
+ // Markers start flinching earlier at frame 10
 
     }, container);
 
@@ -112,6 +157,7 @@ export default function HeroOverlay() {
     <div
       ref={containerRef}
       className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-between p-[4vw] pt-[12vw] md:pt-[10vw]"
+      style={{ perspective: "1500px", transformStyle: "preserve-3d" }}
     >
       {/* Top Section */}
       <div className="flex justify-between items-start w-full">

@@ -77,6 +77,8 @@ export default function FrameSequence({
     };
   }, [frameCount, framePath, uniqueId]);
 
+  const drawParamsRef = useRef<{ dw: number, dh: number, ox: number, oy: number } | null>(null);
+  
   // Draw frame to canvas with "cover" behavior
   const drawFrame = useCallback((frameIndex: number) => {
     const canvas = canvasRef.current;
@@ -87,36 +89,40 @@ export default function FrameSequence({
 
     const clampedIndex = Math.min(Math.max(0, frameIndex), frameCount - 1);
     const img = images[clampedIndex];
-
     if (!img) return;
 
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
 
-    if (canvas.width !== viewportWidth || canvas.height !== viewportHeight) {
-      canvas.width = viewportWidth;
-      canvas.height = viewportHeight;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      drawParamsRef.current = null; // Invalidate cache on resize
     }
 
-    const imgRatio = img.width / img.height;
-    const canvasRatio = canvas.width / canvas.height;
+    // Use cached draw parameters if available
+    if (!drawParamsRef.current) {
+      const imgRatio = img.width / img.height;
+      const canvasRatio = w / h;
 
-    let drawWidth, drawHeight, offsetX, offsetY;
-
-    if (imgRatio > canvasRatio) {
-      drawHeight = canvas.height;
-      drawWidth = canvas.height * imgRatio;
-      offsetX = (canvas.width - drawWidth) / 2;
-      offsetY = 0;
-    } else {
-      drawWidth = canvas.width;
-      drawHeight = canvas.width / imgRatio;
-      offsetX = 0;
-      offsetY = (canvas.height - drawHeight) / 2;
+      let dw, dh, ox, oy;
+      if (imgRatio > canvasRatio) {
+        dh = h;
+        dw = h * imgRatio;
+        ox = (w - dw) / 2;
+        oy = 0;
+      } else {
+        dw = w;
+        dh = w / imgRatio;
+        ox = 0;
+        oy = (h - dh) / 2;
+      }
+      drawParamsRef.current = { dw, dh, ox, oy };
     }
 
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+    const { dw, dh, ox, oy } = drawParamsRef.current;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(img, ox, oy, dw, dh);
     currentFrameRef.current = clampedIndex;
   }, [frameCount]);
 
@@ -157,9 +163,9 @@ export default function FrameSequence({
         scrub: 0.5,
         anticipatePin: 1,
         onUpdate: (self) => {
-          const frameIndex = Math.round(frameObj.frame);
+          const frameIndex = Math.floor(frameObj.frame); // Floor is safer for sequence indexing
           if (frameIndex !== currentFrameRef.current) {
-            drawFrame(frameIndex);
+             drawFrame(frameIndex);
           }
         },
       },

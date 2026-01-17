@@ -30,8 +30,11 @@ export default function Marquee({
 
     let position = direction === "left" ? 0 : -content.offsetWidth;
     let animationId: number;
+    let isVisible = false;
 
     const animate = () => {
+      if (!isVisible) return;
+
       if (direction === "left") {
         position -= speed / 60;
         if (position <= -content.offsetWidth) {
@@ -44,15 +47,28 @@ export default function Marquee({
         }
       }
 
-      content.style.transform = `translateX(${position}px)`;
-      clone.style.transform = `translateX(${position}px)`;
+      content.style.transform = `translate3d(${position}px, 0, 0)`; // Use translate3d
+      clone.style.transform = `translate3d(${position}px, 0, 0)`;
 
       animationId = requestAnimationFrame(animate);
     };
 
-    animationId = requestAnimationFrame(animate);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) {
+          animationId = requestAnimationFrame(animate);
+        } else {
+          cancelAnimationFrame(animationId);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(marquee);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animationId);
       if (clone.parentNode) {
         clone.parentNode.removeChild(clone);
@@ -66,7 +82,10 @@ export default function Marquee({
       className={`marquee-container overflow-hidden whitespace-nowrap ${className}`}
       style={{ position: "relative" }}
     >
-      <div className="marquee-content inline-block">
+      <div 
+        className="marquee-content inline-block"
+        style={{ willChange: "transform", backfaceVisibility: "hidden" }}
+      >
         {text}
       </div>
     </div>
