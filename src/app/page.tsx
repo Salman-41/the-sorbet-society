@@ -19,6 +19,25 @@ export default function Home() {
 
   useEffect(() => {
     setIsMounted(true);
+
+    // Global Scroll Reveal Observer
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -100px 0px",
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("revealed");
+        }
+      });
+    }, observerOptions);
+
+    const revealElements = document.querySelectorAll(".reveal-on-scroll");
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
   }, []);
 
   if (!isMounted) return <div className="bg-deep-sea min-h-screen" />;
@@ -61,69 +80,139 @@ export default function Home() {
             </section>
 
             {/* ═══════════════════════════════════════════════════════════════════
-                ABOUT SECTION — Philosophy
+                ABOUT SECTION — Philosophy (Museum Gallery Redesign)
             ═══════════════════════════════════════════════════════════════════ */}
-            <section id="philosophy" className="section relative z-20">
+            <section id="philosophy" className="section relative z-20 pb-0 overflow-hidden">
+              {/* Cinematic Background Atmosphere */}
+              <div className="absolute top-1/4 left-1/4 w-[800px] h-[800px] bg-coral/10 blur-[180px] rounded-full pointer-events-none animate-pulse" />
+              <div className="absolute bottom-1/4 right-1/4 w-[700px] h-[700px] bg-mango/10 blur-[160px] rounded-full pointer-events-none animate-pulse" style={{ animationDelay: '2s' }} />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[500px] bg-teal-light/5 blur-[200px] rounded-full pointer-events-none" />
 
-              <KineticHeader 
-                title="Crafted with Passion"
-                subtitle="Our Philosophy"
-                align="center"
-              />
-
-              <div className="max-w-3xl mx-auto mb-32 text-center relative px-6">
-                <span className="absolute -top-12 left-1/2 -translate-x-1/2 text-[12rem] font-display italic opacity-[0.02] pointer-events-none select-none">
-                  Society
-                </span>
-                <p className="text-xl md:text-2xl opacity-90 leading-relaxed font-light">
-                  <span className="text-accent font-display italic mr-2">The symphony of nature.</span>
-                  Every scoop is a collection of the finest fruits, hand-selected at
-                  peak ripeness and transformed into frozen perfection. No
-                  shortcuts. No compromises. Just pure, explosive flavor.
-                </p>
-              </div>
-
-              {/* Asymmetric Editorial Grid */}
-              <div className="relative max-w-7xl mx-auto px-[4vw]">
-                <div className="flex flex-col md:flex-row gap-12 md:gap-0">
-                  
-                  {/* 01: Pure Origin */}
-                  <div className="md:w-1/3 md:pt-20">
-                    <EditorialCard 
-                      number="01"
-                      title="Pure Origin"
-                      description="Sourced from local farms at their absolute seasonal peak. Each ingredient tells a story of terroir, tradition, and uncompromising quality standards."
-                      accentColor="var(--color-coral)"
-                      delay={100}
-                    />
+              <div className="max-w-7xl mx-auto px-6 relative z-10">
+                {/* Header Block */}
+                <div className="text-center mb-32 relative">
+                  <span className="absolute -top-16 left-1/2 -translate-x-1/2 text-[16rem] font-display italic opacity-[0.03] pointer-events-none select-none">
+                    Passion
+                  </span>
+                  <div className="flex items-center justify-center gap-4 text-accent mb-6">
+                    <div className="w-8 h-px bg-accent/30" />
+                    <span className="label text-accent font-bold">OUR PHILOSOPHY</span>
+                    <div className="w-8 h-px bg-accent/30" />
                   </div>
+                  <h2 className="display-section mb-12">Crafted with Passion</h2>
+                  
+                  <div className="max-w-7xl mx-auto px-4">
+                    <div className="inline-flex items-center gap-4 text-accent/60 mb-12 font-mono text-[10px] tracking-[0.3em] uppercase reveal-on-scroll">
+                      <div className="w-8 h-px bg-accent/30" />
+                      <span>The Society // Manifesto v2.6 // Lab Notes</span>
+                    </div>
 
-                  {/* 02: Arctic Precision */}
-                  <div className="md:w-1/3 md:translate-y-40 md:flex md:justify-center">
+                    <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-16 xl:gap-24 items-start relative">
+                      {/* Left Side: The Main Manifesto */}
+                      <div className="flex flex-col gap-12">
+                        <p className="text-4xl md:text-6xl xl:text-7xl font-display italic text-accent leading-[1.05] reveal-on-scroll">
+                          The symphony <br className="hidden md:block" /> of nature.
+                        </p>
+                        
+                        <div className="flex flex-col gap-10 border-l border-white/5 pl-8 md:pl-12">
+                          <p className="text-xl md:text-2xl opacity-90 leading-relaxed font-light reveal-on-scroll stagger-1 relative">
+                            <span className="float-left text-7xl md:text-8xl font-display text-accent mr-5 -mt-3 leading-none select-none">E</span>
+                            very scoop is a collection of the <span className="text-white font-medium">finest fruits</span>, hand-selected at
+                            peak ripeness and <span className="text-accent italic font-display">transformed into frozen perfection.</span>
+                          </p>
+                          <p className="text-xl md:text-2xl opacity-90 leading-relaxed font-light reveal-on-scroll stagger-2">
+                             No shortcuts. No compromises. <span className="text-white font-medium">Just pure, explosive flavor.</span> Our process is a meticulous dialogue between the raw energy of the earth and the precision of the laboratory.
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Right Side: Laboratory Bio & DNA */}
+                      <div className="flex flex-col gap-12 pt-4 relative">
+                        {/* Kinetic Background Number */}
+                        <div className="absolute top-0 right-0 text-[12rem] font-display italic opacity-[0.02] pointer-events-none select-none translate-x-1/4 -translate-y-1/4">
+                          01
+                        </div>
+
+                        <div className="reveal-on-scroll stagger-2">
+                          <h4 className="text-xs font-mono tracking-[0.4em] text-accent uppercase mb-6 flex items-center gap-3">
+                            <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                            Laboratory Ethos
+                          </h4>
+                          <p className="text-base text-text-muted leading-relaxed font-light mb-8">
+                            We don't just freeze fruit; we preserve moments. Through cryogenic alchemy and molecular precision, we capture the exact vibration of a fruit at its peak. This is the Laboratory's promise: true fidelity to nature.
+                          </p>
+                          
+                          {/* Technical DNA List */}
+                          <div className="grid grid-cols-2 gap-x-8 gap-y-4 pt-8 border-t border-white/5">
+                            <div className="flex flex-col gap-1">
+                              <span className="text-[10px] font-mono text-accent/50 tracking-widest uppercase">Brix Level</span>
+                              <span className="text-sm font-medium text-text-hero">24.5° // High Intensity</span>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <span className="text-[10px] font-mono text-accent/50 tracking-widest uppercase">PH Balance</span>
+                              <span className="text-sm font-medium text-text-hero">3.2 // Crisp Acidic</span>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <span className="text-[10px] font-mono text-accent/50 tracking-widest uppercase">Micron Size</span>
+                              <span className="text-sm font-medium text-text-hero">8μm // Ultra Silk</span>
+                            </div>
+                            <div className="flex flex-col gap-1">
+                              <span className="text-[10px] font-mono text-accent/50 tracking-widest uppercase">Temp. Lock</span>
+                              <span className="text-sm font-medium text-text-hero">-18.4°C // Stable</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Technical Footer Accent */}
+                        <div className="pt-8 flex items-center justify-between reveal-on-scroll stagger-3">
+                          <span className="text-[10px] font-bold opacity-30 tracking-[0.3em] uppercase">
+                            S.Society // Crafted In London
+                          </span>
+                          <div className="flex gap-1">
+                            <div className="w-1.5 h-1.5 rounded-full bg-accent" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-white/10" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Laboratory Module Grid - Balanced 3-Column */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 items-start pb-40">
+                  <EditorialCard 
+                    number="01"
+                    moduleCode="Module: 001"
+                    title="Pure Origin"
+                    description="Sourced from local farms at their absolute seasonal peak. Each ingredient tells a story of terroir, tradition, and uncompromising quality standards."
+                    accentColor="#e76f51" /* Coral */
+                    image="/images/labs/pure-origin.png"
+                    delay={100}
+                  />
+                  <div className="md:translate-y-20">
                     <EditorialCard 
                       number="02"
+                      moduleCode="Module: 002"
                       title="Arctic Precision"
                       description="Flash-frozen to preserve cellular integrity and flavor profile. Our proprietary cryogenic process locks in peak freshness at the molecular level."
-                      accentColor="var(--color-teal-light)"
-                      delay={250}
+                      accentColor="#94d2bd" /* Teal Light */
+                      image="/images/labs/arctic-precision.png"
+                      delay={300}
                     />
                   </div>
-
-                  {/* 03: Luxury Grade */}
-                  <div className="md:w-1/3 md:translate-y-20 md:flex md:justify-end">
-                    <EditorialCard 
-                      number="03"
-                      title="Luxury Grade"
-                      description="Crafted for those who demand the pinnacle of indulgence. Every batch undergoes rigorous quality control to ensure an experience worthy of the finest palates."
-                      accentColor="var(--color-accent)"
-                      delay={400}
-                    />
-                  </div>
-
+                  <EditorialCard 
+                    number="03"
+                    moduleCode="Module: 003"
+                    title="Luxury Grade"
+                    description="Crafted for those who demand the pinnacle of indulgence. Every batch undergoes rigorous quality control to ensure an experience worthy of the finest palates."
+                    accentColor="#e9c46a" /* Mango */
+                    image="/images/labs/luxury-grade.png"
+                    delay={500}
+                  />
                 </div>
               </div>
               
-              {/* Visual Breathing Room for the shift */}
+              {/* Visual Breathing Room */}
               <div className="h-[20vh] md:h-[40vh]" />
             </section>
 
