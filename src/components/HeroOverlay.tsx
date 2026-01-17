@@ -157,13 +157,13 @@ export default function HeroOverlay() {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-between p-[4vw] pt-[12vw] md:pt-[10vw]"
+      className="fixed inset-0 z-50 pointer-events-none flex flex-col justify-between p-4 md:p-[4vw] pt-24 md:pt-[10vw]"
       style={{ perspective: "1500px", transformStyle: "preserve-3d" }}
     >
       {/* Top Section */}
       <div className="flex justify-between items-start w-full">
-        {/* Top-Left: Technical Data + Frame */}
-        <div className="marker-item text-left relative">
+        {/* Top-Left: Technical Data - Hidden on mobile */}
+        <div className="marker-item text-left relative hidden md:block">
           <div className="absolute -top-2 -left-2 text-accent/50 text-[12px] font-light">+</div >
           <div className="marker-line h-px w-16 bg-accent/40 origin-left mb-3" />
           
@@ -185,9 +185,9 @@ export default function HeroOverlay() {
           </div>
         </div>
 
-        {/* Top-Right: Hero Word */}
-        <div className="flex items-start gap-[3vw]">
-          <div className="marker-item mt-4 text-right flex flex-col items-end">
+        {/* Top-Right: "Pure" Word - Responsive sizing */}
+        <div className="flex items-start gap-[3vw] ml-auto md:ml-0">
+          <div className="marker-item mt-4 text-right flex-col items-end hidden md:flex">
              <div className="flex items-center gap-2">
                <span className="text-accent/50 text-[10px]">+</span>
              </div>
@@ -195,7 +195,7 @@ export default function HeroOverlay() {
           </div>
           <div ref={pureRef} className="overflow-visible px-[2vw] py-[2vw] -m-[2vw]">
             <h2 
-              className="text-[14vw] font-display uppercase leading-[0.8] tracking-tighter text-text-hero"
+              className="text-[18vw] md:text-[14vw] font-display uppercase leading-[0.8] tracking-tighter text-text-hero"
               style={{ paddingLeft: "15px" }}
             >
               Pure
@@ -208,22 +208,22 @@ export default function HeroOverlay() {
       <div className="flex-1" />
 
       {/* Bottom Section */}
-      <div className="flex justify-between items-end w-full">
-        {/* Bottom-Left: Main Hero Word */}
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end w-full gap-6 md:gap-0">
+        {/* Bottom-Left: "Flavor" Word - Responsive sizing */}
         <div 
           ref={flavorRef} 
-          className="overflow-visible px-[4vw] py-[4vw] -m-[4vw]"
+          className="overflow-visible px-[4vw] py-[4vw] -m-[4vw] order-2 md:order-1"
         >
           <h1 
-            className="text-[20vw] font-display italic leading-[0.6] tracking-tighter text-accent"
+            className="text-[22vw] md:text-[20vw] font-display italic leading-[0.6] tracking-tighter text-accent"
             style={{ paddingRight: "40px", paddingBottom: "20px" }}
           >
             Flavor
           </h1>
         </div>
 
-        {/* Bottom-Right: Technical Stats */}
-        <div className="marker-item text-right pb-[4vw] relative">
+        {/* Bottom-Right: Technical Stats - Hidden on mobile */}
+        <div className="marker-item text-right pb-[4vw] relative hidden md:block order-1 md:order-2">
           <div className="absolute -bottom-2 -right-2 text-accent/50 text-[12px] font-light">+</div >
           
           <div className="flex flex-col items-end gap-1 border-r border-accent/30 pr-3 mr-1">
@@ -243,6 +243,14 @@ export default function HeroOverlay() {
             </p>
             <div className="marker-line h-px w-16 bg-accent origin-right mt-2 ml-auto" />
           </div>
+        </div>
+
+        {/* Mobile-Only: Minimal Telemetry Badge */}
+        <div className="md:hidden order-1 flex items-center gap-3 px-4">
+          <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+          <span className="text-[10px] uppercase tracking-[0.3em] text-accent/80 font-mono">
+            100% Pure • -18.4°C
+          </span>
         </div>
       </div>
     </div>

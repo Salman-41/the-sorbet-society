@@ -131,22 +131,26 @@ export default function Navbar() {
           </div>
 
           {/* Right: Interactive Navigation List */}
-          <div className="flex flex-col justify-center px-[8vw] lg:px-[5vw] gap-12 relative">
-            <div className="flex flex-col gap-4">
+          <div className="flex flex-col justify-center px-6 md:px-[8vw] lg:px-[5vw] gap-8 md:gap-12 relative h-full overflow-y-auto py-24 md:py-0">
+            <div className="flex flex-col gap-2 md:gap-4">
               {menuItems.map((item, i) => (
                 <a 
                   key={item.name}
                   href={`#${item.name.toLowerCase()}`}
                   onClick={() => toggleMenu()}
                   onMouseEnter={() => setActiveItem(i)}
-                  className="menu-link group flex items-start gap-8 py-4 opacity-0"
+                  className="menu-link group flex items-start gap-4 md:gap-8 py-2 md:py-4 opacity-0"
                 >
-                  <span className={`text-xs font-mono mt-4 transition-colors duration-500 ${activeItem === i ? "text-accent" : "text-white/20"}`}>
+                  <span className={`text-[10px] md:text-xs font-mono mt-2 md:mt-4 transition-colors duration-500 ${activeItem === i ? "text-accent" : "text-white/20"}`}>
                     {item.id}
                   </span>
                   <div className="flex flex-col">
-                    <span className={`text-6xl md:text-8xl xl:text-9xl font-display italic leading-[0.8] transition-all duration-500 ${activeItem === i ? "text-text-hero translate-x-4" : "text-white/10 group-hover:text-white/30"}`}>
+                    <span className={`text-4xl sm:text-5xl md:text-8xl xl:text-9xl font-display italic leading-[0.8] transition-all duration-500 ${activeItem === i ? "text-text-hero md:translate-x-4" : "text-white/10 group-hover:text-white/30"}`}>
                       {item.name}
+                    </span>
+                    {/* Mobile-Only: Show description below each item */}
+                    <span className="md:hidden text-[10px] font-mono text-accent/50 mt-2 tracking-wider">
+                      {item.tag}
                     </span>
                   </div>
                 </a>

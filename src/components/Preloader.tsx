@@ -200,12 +200,14 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       {/* Subtle Atmospheric Glare */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(10,147,150,0.1)_0%,transparent_70%)] pointer-events-none" />
 
-      {/* Kinetic Brand Lockup (Pure Flavor) - BIG and BEAUTIFUL */}
+      {/* Kinetic Brand Lockup (Pure Flavor) - Responsive */}
       {isImagesLoaded && (
-        <div className="preloader-brand opacity-0 invisible relative z-20 flex flex-col items-center pointer-events-none drop-shadow-[0_0_50px_rgba(231,111,81,0.3)]">
-          <div className="flex flex-col items-center">
-             <span className="text-[12px] md:text-[14px] uppercase tracking-[1em] text-accent/90 mb-6 font-bold">The Sorbet Society</span>
-             <h1 className="text-[16vw] md:text-[12vw] font-display italic leading-[0.7] text-text-hero">
+        <div className="preloader-brand opacity-0 invisible relative z-20 flex flex-col items-center pointer-events-none drop-shadow-[0_0_50px_rgba(231,111,81,0.3)] px-4">
+          <div className="flex flex-col items-center text-center">
+             <span className="text-[10px] sm:text-[12px] md:text-[14px] uppercase tracking-[0.5em] sm:tracking-[0.8em] md:tracking-[1em] text-accent/90 mb-4 md:mb-6 font-bold">
+               The Sorbet Society
+             </span>
+             <h1 className="text-[14vw] sm:text-[12vw] md:text-[10vw] font-display italic leading-[0.75] md:leading-[0.7] text-text-hero">
                 Pure <span className="text-mango drop-shadow-[0_0_40px_rgba(233,196,106,0.5)]">Flavor</span>
              </h1>
           </div>

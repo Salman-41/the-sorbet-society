@@ -166,7 +166,7 @@ export default function Philosophy() {
               moduleCode="Module: 002"
               title="Arctic Precision"
               description="Flash-frozen to preserve cellular integrity and flavor profile. Our proprietary cryogenic process locks in peak freshness at the molecular level."
-              accentColor="#94d2bd" /* Teal Light */
+              accentColor="#94d2bd"
               image="/images/labs/arctic-precision.png"
               className="md:scale-110"
               delay={300}
@@ -186,7 +186,7 @@ export default function Philosophy() {
       </div>
       
       {/* Visual Breathing Room */}
-      <div className="h-[20vh] md:h-[40vh]" />
+      <div className="h-[10vh] md:h-[20vh]" />
     </section>
   );
 }
