@@ -22,6 +22,22 @@ export const metadata: Metadata = {
   description:
     "Experience the pinnacle of frozen luxury. Hand-crafted sorbets from the world's finest fruits, flash-frozen at peak perfection.",
   keywords: ["sorbet", "luxury", "artisanal", "frozen dessert", "premium"],
+  icons: {
+    icon: [
+      { url: "/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon/favicon.ico" },
+    ],
+    apple: [
+      { url: "/favicon/apple-touch-icon.png" },
+    ],
+    other: [
+      {
+        rel: "manifest",
+        url: "/favicon/site.webmanifest",
+      },
+    ],
+  },
   openGraph: {
     title: "The Sorbet Society",
     description: "Pure Flavor Unleashed",
