@@ -1,8 +1,24 @@
+/**
+ * @fileoverview Custom Cursor Component — GSAP-Driven Interactive Pointer
+ *
+ * Provides a museum-grade custom cursor experience with a precision inner dot
+ * and a technical outer follower ring. Supports dynamic labels via the
+ * `data-cursor-label` attribute on interactive elements.
+ */
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
+/**
+ * CustomCursor — A dual-layer GSAP cursor system.
+ *
+ * Features:
+ * - Inner precision dot with instant tracking
+ * - Outer ring with eased follow and scale-on-hover
+ * - Dynamic labeling via `data-cursor-label` attribute
+ * - MutationObserver for handling dynamic content
+ */
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const followerRef = useRef<HTMLDivElement>(null);
@@ -62,7 +78,7 @@ export default function CustomCursor() {
       gsap.to(follower, {
         scale: 1,
         backgroundColor: "transparent",
-        borderColor: "rgba(148, 210, 189, 0.3)", // Teal tint
+        borderColor: "rgba(148, 210, 189, 0.3)",
         duration: 0.4,
         ease: "expo.out"
       });

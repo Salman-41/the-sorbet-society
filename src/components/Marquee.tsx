@@ -1,11 +1,22 @@
+/**
+ * @fileoverview Marquee Component — Infinite Scrolling Text Banner
+ *
+ * A continuously scrolling text component with CSS-based animation.
+ * Uses IntersectionObserver to pause animation when off-screen for performance.
+ */
 "use client";
 
 import { useEffect, useRef } from "react";
 
+/** Props for the Marquee component */
 interface MarqueeProps {
+  /** Text content to scroll */
   text: string;
+  /** Animation speed (higher = faster, default: 50) */
   speed?: number;
+  /** Scroll direction */
   direction?: "left" | "right";
+  /** Additional CSS classes for styling */
   className?: string;
 }
 

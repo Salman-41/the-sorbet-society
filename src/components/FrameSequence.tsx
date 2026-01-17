@@ -1,3 +1,10 @@
+/**
+ * @fileoverview FrameSequence Component — Scroll-Driven Image Sequence Player
+ *
+ * Renders a series of images to a canvas element in sync with the scroll position.
+ * Uses GSAP ScrollTrigger to pin the container and scrub through frames,
+ * creating Apple-style product reveal animations.
+ */
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -6,13 +13,21 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Props for the FrameSequence component */
 interface FrameSequenceProps {
+  /** Total number of frames in the sequence */
   frameCount: number;
+  /** Base path to frames (e.g., "/sequence/frame-") */
   framePath: string;
+  /** Unique identifier for this sequence (used for ScrollTrigger IDs) */
   uniqueId: string;
+  /** Additional CSS classes */
   className?: string;
+  /** How far to scroll to complete the sequence (default: "300%") */
   pinDistance?: string;
+  /** Whether to show a loading indicator */
   showLoading?: boolean;
+  /** Exit animation style: "blur", "fade", or "none" */
   exitType?: "blur" | "fade" | "none";
 }
 

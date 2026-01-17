@@ -1,18 +1,29 @@
+/**
+ * @fileoverview Preloader Component — Cinematic Sequence Brand Intro
+ *
+ * Uses an image sequence to create a high-impact entry experience.
+ * Handles image preloading, canvas rendering, kinetic typography,
+ * and a seamless GSAP-powered transition into the main application.
+ */
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { gsap } from "gsap";
 
+/** Props for the Preloader component */
 interface PreloaderProps {
+  /** Callback fired when the animation completes and the site is ready */
   onComplete: () => void;
 }
 
 /**
- * Preloader — Cinematic Sequence Brand Intro
- * 
- * Uses the 'mango' image sequence (120 frames) to create a high-impact
- * entry experience. Handles image preloading, kinetic typography reveals,
- * and seamless transition into the main application.
+ * Preloader — Cinematic image sequence intro animation.
+ *
+ * Renders a mango fruit sequence to a canvas element with "cover" behavior,
+ * overlays kinetic typography, and gracefully fades out once complete.
+ *
+ * @param props - Component props
+ * @param props.onComplete - Callback to signal that the main app can be shown
  */
 export default function Preloader({ onComplete }: PreloaderProps) {
   const containerRef = useRef<HTMLDivElement>(null);

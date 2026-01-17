@@ -1,3 +1,10 @@
+/**
+ * @fileoverview SmoothScrollProvider — Lenis-Powered Smooth Scrolling
+ *
+ * Wraps the application with Lenis smooth scrolling and syncs it with
+ * GSAP ScrollTrigger for seamless animation integration. Provides a
+ * premium, buttery scroll feel.
+ */
 "use client";
 
 import { useEffect, useRef, ReactNode } from "react";
@@ -7,10 +14,18 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Props for the SmoothScrollProvider component */
 interface SmoothScrollProviderProps {
+  /** Child components to wrap */
   children: ReactNode;
 }
 
+/**
+ * SmoothScrollProvider — Enables Lenis smooth scrolling.
+ *
+ * Initializes Lenis with optimized easing and syncs with GSAP ticker
+ * for smooth animation handoff.
+ */
 export default function SmoothScrollProvider({
   children,
 }: SmoothScrollProviderProps) {

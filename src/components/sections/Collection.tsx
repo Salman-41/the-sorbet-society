@@ -1,6 +1,19 @@
+/**
+ * @fileoverview Collection Section — Signature Flavors Showcase
+ *
+ * The "Signature Flavors" section displaying the Society's curated selection.
+ * Features a high-density header with telemetry, a scanning bar animation,
+ * and an editorial grid of flavor cards.
+ */
 import EditorialCard from "@/components/EditorialCard";
 import KineticHeader from "@/components/KineticHeader";
 
+/**
+ * Collection — The signature flavors showcase section.
+ *
+ * Displays three flagship flavors (Watermelon Wakeup, Mango Sunrise,
+ * Arctic Mint) with technical batch registry scanning effects.
+ */
 export default function Collection() {
   return (
     <section id="collection" className="section relative z-30 overflow-hidden bg-deep-sea py-32 md:py-48">

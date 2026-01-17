@@ -1,3 +1,10 @@
+/**
+ * @fileoverview KineticHeader Component — Animated Section Heading
+ *
+ * A reusable animated header with character-by-character reveals using
+ * SplitType and GSAP ScrollTrigger. Supports optional subtitle and
+ * configurable text alignment.
+ */
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -7,13 +14,24 @@ import SplitType from "split-type";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Props for the KineticHeader component */
 interface KineticHeaderProps {
+  /** Main heading text */
   title: string;
+  /** Optional subtitle above the title */
   subtitle?: string;
+  /** Text alignment */
   align?: "left" | "center" | "right";
+  /** Additional CSS classes */
   className?: string;
 }
 
+/**
+ * KineticHeader — Scroll-triggered animated heading.
+ *
+ * Uses SplitType to split the title into characters and animates
+ * them with a staggered reveal effect on scroll.
+ */
 export default function KineticHeader({ 
   title, 
   subtitle, 

@@ -1,5 +1,18 @@
+/**
+ * @fileoverview JoinSociety Section — Membership Portal
+ *
+ * The "Become a Member" section with a two-column layout featuring benefits
+ * on the left and a terminal-style membership card with CTA on the right.
+ * Includes atmospheric effects and archival watermarks.
+ */
 "use client";
 
+/**
+ * JoinSociety — The membership conversion section.
+ *
+ * Displays exclusive member benefits and a premium CTA terminal card
+ * with the Society's membership identity graphic.
+ */
 export default function JoinSociety() {
   return (
     <section id="join" className="section relative z-40 bg-deep-sea overflow-hidden py-32 md:py-64">

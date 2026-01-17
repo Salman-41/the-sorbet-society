@@ -1,16 +1,26 @@
+/**
+ * @fileoverview The Sorbet Society — Main Homepage
+ * 
+ * This is the entry point for the single-page luxury sorbet experience.
+ * It orchestrates the preloader, hero sequence, and all content sections.
+ * 
+ * @author Salman Yousufzai <salman.yz@outlook.com>
+ * @version 1.0.0
+ */
 "use client";
 
 import { useEffect, useState } from "react";
+
+// Core Experience Components
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
 import Marquee from "@/components/Marquee";
-import ScrollReveal from "@/components/ScrollReveal";
 import HeroOverlay from "@/components/HeroOverlay";
 import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Preloader from "@/components/Preloader";
 
-// Section Components
+// Content Sections
 import Philosophy from "@/components/sections/Philosophy";
 import Collection from "@/components/sections/Collection";
 import JoinSociety from "@/components/sections/JoinSociety";
@@ -41,7 +51,7 @@ export default function Home() {
     revealElements.forEach((el) => observer.observe(el));
 
     return () => observer.disconnect();
-  }, [preloaderComplete]); // Re-run when preloader completes to find elements
+  }, [preloaderComplete]); 
 
   if (!isMounted) return <div className="bg-deep-sea min-h-screen" />;
 

@@ -1,8 +1,30 @@
+/**
+ * @fileoverview Navbar Component — Cinematic Navigation Experience
+ *
+ * Features a minimal header with the Society logo and a burger menu trigger.
+ * The full-screen menu overlay displays navigation links with dynamic
+ * image previews on hover, creating a premium editorial navigation feel.
+ */
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { gsap } from "gsap";
 
+/** Menu item structure for the cinematic overlay */
+interface MenuItem {
+  name: string;
+  id: string;
+  image: string;
+  tag: string;
+  desc: string;
+}
+
+/**
+ * Navbar — Fixed header with a GSAP-animated full-screen menu.
+ *
+ * The menu overlay uses a split-screen layout where the left side shows
+ * a dynamic preview image based on the currently hovered link.
+ */
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeItem, setActiveItem] = useState(0);

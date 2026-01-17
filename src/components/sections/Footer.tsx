@@ -1,5 +1,16 @@
+/**
+ * @fileoverview Footer Section — Site Footer
+ *
+ * A minimal footer with the Society branding, social links, and copyright.
+ * Uses CSS classes defined in globals.css for styling.
+ */
 "use client";
 
+/**
+ * Footer — The site footer component.
+ *
+ * Displays the Society logo, social navigation links, and copyright notice.
+ */
 export default function Footer() {
   return (
     <footer className="footer">

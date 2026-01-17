@@ -1,17 +1,32 @@
+/**
+ * @fileoverview EditorialCard Component — Museum-Grade Content Module
+ *
+ * A reusable card component for displaying archival content with technical
+ * markers, image slots, and accent color theming. Used for both Philosophy
+ * pillars and Collection flavor showcases.
+ */
 "use client";
 
-import { useRef, useEffect } from "react";
-import { gsap } from "gsap";
+import { useRef } from "react";
 import ScrollReveal from "./ScrollReveal";
 
+/** Props for the EditorialCard component */
 interface EditorialCardProps {
+  /** Display number (e.g., "01") */
   number: string;
+  /** Technical module code (e.g., "Module: 001") */
   moduleCode: string;
+  /** Card title */
   title: string;
+  /** Card description text */
   description: string;
+  /** Accent color for glows and highlights (hex format) */
   accentColor: string;
+  /** Optional image path */
   image?: string;
+  /** Animation delay in ms */
   delay?: number;
+  /** Additional CSS classes */
   className?: string;
 }
 

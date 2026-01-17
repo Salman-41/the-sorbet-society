@@ -1,7 +1,21 @@
+/**
+ * @fileoverview Philosophy Section — Brand Manifesto & Pillars
+ *
+ * The "Crafted with Passion" section that explains the Society's core values.
+ * Features a high-density editorial layout with a manifesto, technical
+ * telemetry sidebar, and three pillar cards (Pure Origin, Arctic Precision,
+ * Luxury Grade).
+ */
 "use client";
 
 import EditorialCard from "@/components/EditorialCard";
 
+/**
+ * Philosophy — The brand manifesto and core values section.
+ *
+ * Displays the Society's philosophy with atmospheric effects, technical
+ * readouts, and three pillar modules in a museum-grade grid.
+ */
 export default function Philosophy() {
   return (
     <section id="philosophy" className="section relative z-20 pb-0 overflow-hidden min-h-screen">

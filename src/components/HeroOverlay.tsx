@@ -1,3 +1,10 @@
+/**
+ * @fileoverview HeroOverlay Component — Awwwards-Level Kinetic Editorial
+ *
+ * An asymmetric, high-impact typographic composition that overlays the hero
+ * sequence. Features staggered character reveals using SplitType and a precise
+ * scroll-bound lifecycle for the "Pure Flavor" headline.
+ */
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -8,11 +15,10 @@ import SplitType from "split-type";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * HeroOverlay — Awwwards-Level Kinetic Editorial
- * 
- * An asymmetric, high-impact typographic composition that frames the 
- * watermelon detonation. Features staggered character reveals and 
- * precise scroll-bound lifecycle.
+ * HeroOverlay — Kinetic typography for the hero section.
+ *
+ * Displays a large "Pure Flavor" headline with character-by-character
+ * GSAP animations and scroll-triggered visibility controls.
  */
 export default function HeroOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
