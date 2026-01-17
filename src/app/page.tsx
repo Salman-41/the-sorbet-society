@@ -53,10 +53,10 @@ export default function Home() {
             ═══════════════════════════════════════════════════════════════════ */}
             <section className="relative z-20 py-12 overflow-hidden border-y border-white/10">
               <Marquee 
-                text="PURE FLAVOR • EXPLOSIVE TASTE • ARTISANAL CRAFT • FROZEN PERFECTION • PURE FLAVOR • EXPLOSIVE TASTE • ARTISANAL CRAFT • FROZEN PERFECTION • "
-                speed={40}
+                text="PURE FLAVOR • EXPLOSIVE TASTE • ARTISANAL CRAFT • FROZEN PERFECTION"
+                speed={50}
                 direction="left"
-                className="text-4xl md:text-6xl font-display italic text-text-hero/30"
+                className="text-4xl md:text-7xl font-display italic text-coral/20"
               />
             </section>
 
@@ -132,10 +132,10 @@ export default function Home() {
             ═══════════════════════════════════════════════════════════════════ */}
             <section className="relative z-20 py-8 overflow-hidden">
               <Marquee 
-                text="WATERMELON WAKEUP • MANGO SUNRISE • ARCTIC MINT • WATERMELON WAKEUP • MANGO SUNRISE • ARCTIC MINT • "
-                speed={30}
+                text="WATERMELON WAKEUP • MANGO SUNRISE • ARCTIC MINT"
+                speed={60}
                 direction="right"
-                className="text-2xl md:text-3xl font-display italic text-mango/40"
+                className="text-2xl md:text-4xl font-display italic text-mango/30"
               />
             </section>
 

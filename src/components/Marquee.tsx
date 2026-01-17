@@ -15,78 +15,85 @@ export default function Marquee({
   direction = "left",
   className = "" 
 }: MarqueeProps) {
-  const marqueeRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const marquee = marqueeRef.current;
-    if (!marquee) return;
-
-    const content = marquee.querySelector(".marquee-content") as HTMLElement;
-    if (!content) return;
-
-    // Duplicate content for seamless loop
-    const clone = content.cloneNode(true) as HTMLElement;
-    marquee.appendChild(clone);
-
-    let position = direction === "left" ? 0 : -content.offsetWidth;
-    let animationId: number;
-    let isVisible = false;
-
-    const animate = () => {
-      if (!isVisible) return;
-
-      if (direction === "left") {
-        position -= speed / 60;
-        if (position <= -content.offsetWidth) {
-          position = 0;
-        }
-      } else {
-        position += speed / 60;
-        if (position >= 0) {
-          position = -content.offsetWidth;
-        }
-      }
-
-      content.style.transform = `translate3d(${position}px, 0, 0)`; // Use translate3d
-      clone.style.transform = `translate3d(${position}px, 0, 0)`;
-
-      animationId = requestAnimationFrame(animate);
-    };
+    const container = containerRef.current;
+    if (!container) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        isVisible = entry.isIntersecting;
-        if (isVisible) {
-          animationId = requestAnimationFrame(animate);
+        if (entry.isIntersecting) {
+          container.classList.remove("animation-paused");
         } else {
-          cancelAnimationFrame(animationId);
+          container.classList.add("animation-paused");
         }
       },
       { threshold: 0 }
     );
 
-    observer.observe(marquee);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
 
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(animationId);
-      if (clone.parentNode) {
-        clone.parentNode.removeChild(clone);
-      }
-    };
-  }, [speed, direction]);
+  const totalItems = 10;
 
   return (
     <div 
-      ref={marqueeRef}
-      className={`marquee-container overflow-hidden whitespace-nowrap ${className}`}
-      style={{ position: "relative" }}
+      ref={containerRef}
+      className={`marquee-container overflow-hidden whitespace-nowrap group ${className}`}
+      style={{ 
+        position: "relative",
+        display: "flex",
+        maskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+        WebkitMaskImage: "linear-gradient(to right, transparent, black 10%, black 90%, transparent)",
+      } as any}
     >
-      <div 
-        className="marquee-content inline-block"
-        style={{ willChange: "transform", backfaceVisibility: "hidden" }}
-      >
-        {text}
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translate3d(0, 0, 0); }
+          100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .marquee-track {
+          display: flex;
+          align-items: center;
+          width: fit-content;
+          animation: marquee ${speed}s linear infinite;
+          transition: animation-play-state 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+          will-change: transform;
+        }
+        .group:hover .marquee-track {
+          animation-play-state: paused;
+        }
+        .animation-paused .marquee-track {
+          animation-play-state: paused;
+        }
+        .marquee-item {
+          display: flex;
+          align-items: center;
+          padding: 0 4vw;
+          letter-spacing: 0.05em;
+          text-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .marquee-separator {
+          display: inline-block;
+          width: clamp(6px, 1vw, 12px);
+          height: clamp(6px, 1vw, 12px);
+          border-radius: 50%;
+          background: currentColor;
+          margin-left: 4vw;
+          opacity: 0.3;
+          flex-shrink: 0;
+          box-shadow: 0 0 15px currentColor;
+        }
+      `}</style>
+      <div className="marquee-track">
+        {Array.from({ length: totalItems }).map((_, i) => (
+          <div key={i} className="marquee-item">
+            <span>{text}</span>
+            <span className="marquee-separator" />
+          </div>
+        ))}
       </div>
     </div>
   );

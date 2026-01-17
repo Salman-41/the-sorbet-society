@@ -160,10 +160,10 @@ export default function FrameSequence({
         start: "top top",
         end: `+=${pinDistance}`,
         pin: true,
-        scrub: 0.5,
-        anticipatePin: 1,
+        scrub: 0.1, // Added slight smoothing to prevent repaint thrashing
+        anticipatePin: 0,
         onUpdate: (self) => {
-          const frameIndex = Math.floor(frameObj.frame); // Floor is safer for sequence indexing
+          const frameIndex = Math.floor(frameObj.frame);
           if (frameIndex !== currentFrameRef.current) {
              drawFrame(frameIndex);
           }
@@ -171,23 +171,25 @@ export default function FrameSequence({
       },
     });
 
-    // Only add exit animation if exitType is not "none"
+    // Aggressive exit: vanish as soon as we leave the pin zone
     let exitTrigger: gsap.core.Tween | null = null;
     if (exitType !== "none") {
       exitTrigger = gsap.fromTo(
         canvasRef.current,
         { scale: 1, opacity: 1, filter: "none" },
         {
-          scale: exitType === "blur" ? 0.8 : 1,
+          scale: 1,
           opacity: 0,
-          filter: exitType === "blur" ? "blur(30px)" : "none",
-          ease: "power2.inOut",
+          duration: 0.2,
+          ease: "none",
           scrollTrigger: {
             trigger: container,
             id: `${uniqueId}-exit`,
-            start: "bottom bottom",
-            end: "bottom top",
+            start: "bottom bottom", // Exit starts exactly at the end of pin
+            end: "bottom center",
             scrub: true,
+            onLeave: () => gsap.set(container, { autoAlpha: 0 }),
+            onEnterBack: () => gsap.set(container, { autoAlpha: 1 }),
           },
         }
       );

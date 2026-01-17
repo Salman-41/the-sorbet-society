@@ -71,67 +71,62 @@ export default function HeroOverlay() {
           start: "top top",
           end: "+=300%",
           scrub: 0.5,
-          onLeave: () => gsap.set(container, { visibility: "hidden" }),
-          onEnterBack: () => gsap.set(container, { visibility: "visible" }),
+          onLeave: () => gsap.set(container, { autoAlpha: 0, pointerEvents: "none" }),
+          onEnterBack: () => gsap.set(container, { autoAlpha: 1, pointerEvents: "none" }),
         }
       });
 
-      const blastRadius = 500;
+      const blastRadius = 1200; // Even larger to ensure they leave viewport
       const rotateMax = 360;
-      const scaleMax = 5;
+      const scaleMax = 6;
 
-      gsap.set([splitPure.chars, splitFlavor.chars], { 
-        willChange: "transform, opacity",
-        force3D: true
-      });
-
-      // Pure chars explosion
+      // Pure chars explosion (Top-Right -> Out)
       splitPure.chars?.forEach((char, i) => {
-        const randomX = (Math.random() - 0.5) * blastRadius * 1.5; // Slightly reduced multiplier
-        const randomY = (Math.random() - 0.5) * blastRadius * 2;
+        // Bias: Move Right and Up
+        const randomX = (0.2 + Math.random()) * blastRadius; 
+        const randomY = (-0.2 - Math.random()) * blastRadius;
         const randomRotation = (Math.random() - 0.5) * rotateMax;
-        const randomZ = Math.random() * 600;
+        const randomZ = Math.random() * 500;
         
         exitTl.to(char, {
           x: randomX,
           y: randomY,
           z: randomZ,
           rotation: randomRotation,
-          rotationX: randomRotation * 0.5,
           autoAlpha: 0,
-          scale: scaleMax * (0.8 + Math.random()),
-          filter: "blur(8px)",
+          scale: scaleMax * (0.6 + Math.random()),
           duration: 75,
-          ease: "power2.in",
+          ease: "power1.in",
           overwrite: "auto",
-          immediateRender: false
+          immediateRender: false,
+          force3D: true
         }, 15);
       });
 
-      // Flavor chars explosion
+      // Flavor chars explosion (Bottom-Left -> Out)
       splitFlavor.chars?.forEach((char, i) => {
-        const randomX = (Math.random() - 0.5) * blastRadius * 2;
-        const randomY = (Math.random() - 0.5) * blastRadius * 2;
+        // Bias: Move Left and Down
+        const randomX = (-0.2 - Math.random()) * blastRadius * 1.5;
+        const randomY = (0.2 + Math.random()) * blastRadius * 1.5;
         const randomRotation = (Math.random() - 0.5) * rotateMax;
-        const randomZ = Math.random() * 600;
+        const randomZ = Math.random() * 500;
 
         exitTl.to(char, {
           x: randomX,
           y: randomY,
           z: randomZ,
           rotation: randomRotation,
-          rotationX: randomRotation * 0.5,
           autoAlpha: 0,
-          scale: scaleMax * (0.8 + Math.random()),
-          filter: "blur(8px)", 
+          scale: scaleMax * (0.6 + Math.random()),
           duration: 75, 
-          ease: "power2.in",
+          ease: "power1.in",
           overwrite: "auto",
-          immediateRender: false
+          immediateRender: false,
+          force3D: true
         }, 15);
       });
 
-      // Marker elements blow away
+      // Marker elements blow away to edges
       exitTl.to(".marker-item", {
         x: (i) => (i % 2 === 0 ? -blastRadius : blastRadius),
         y: (i) => (i < 2 ? -blastRadius : blastRadius),
@@ -139,8 +134,8 @@ export default function HeroOverlay() {
         rotate: (i) => (i % 2 === 0 ? -90 : 90),
         scale: 0.2,
         duration: 40,
-        stagger: 0.5,
-        ease: "power2.in"
+        stagger: 0.1,
+        ease: "power1.in"
       }, 10);
  // Markers start flinching earlier at frame 10
 
