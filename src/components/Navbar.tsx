@@ -52,7 +52,7 @@ export default function Navbar() {
             <div className="w-10 h-10 rounded-full border border-accent/20 flex items-center justify-center overflow-hidden relative group-hover:border-accent/40 transition-colors duration-500">
               <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <img 
-                src="/images/branding/logo-mini.png" 
+                src="/images/branding/logo.svg" 
                 alt="Logo" 
                 className="w-full h-full object-contain p-1.5 transition-transform duration-700 group-hover:rotate-[30deg] group-hover:scale-110" 
               />
