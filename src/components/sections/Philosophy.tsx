@@ -115,7 +115,7 @@ export default function Philosophy() {
           {/* Laboratory Branding Bar */}
           <div className="mt-24 pt-12 border-t border-white/5 flex items-center justify-between reveal-on-scroll stagger-3">
             <div className="flex items-center gap-12">
-              <img src="/images/labs/blueprint-strawberry.png" alt="Mini" className="w-12 h-12 opacity-40 object-contain" />
+              <img src="/images/labs/lab-seal.png" alt="Lab Seal" className="w-12 h-12 opacity-60 object-contain" />
               <div className="flex flex-col items-start gap-1">
                 <span className="text-[10px] font-mono tracking-[0.5em] text-accent uppercase">Laboratory Specifications . Archive v12.0</span>
                 <span className="text-[8px] font-mono text-white/20 uppercase tracking-[0.2em]">Validated // The Sorbet Society Laboratory</span>

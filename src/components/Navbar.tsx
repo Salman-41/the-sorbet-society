@@ -48,10 +48,14 @@ export default function Navbar() {
       >
         <div className="flex justify-between items-center max-w-[1800px] mx-auto">
           {/* Logo Area */}
-          <div className="flex items-center gap-4 group cursor-pointer">
-            <div className="w-8 h-8 rounded-full border border-accent flex items-center justify-center overflow-hidden relative">
-              <div className="absolute inset-0 bg-accent scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left" />
-              <span className="text-[10px] font-bold text-accent group-hover:text-deep-sea relative z-10 transition-colors duration-500">SS</span>
+          <div className="flex items-center gap-4 group cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            <div className="w-10 h-10 rounded-full border border-accent/20 flex items-center justify-center overflow-hidden relative group-hover:border-accent/40 transition-colors duration-500">
+              <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <img 
+                src="/images/branding/logo-mini.png" 
+                alt="Logo" 
+                className="w-full h-full object-contain p-1.5 transition-transform duration-700 group-hover:rotate-[30deg] group-hover:scale-110" 
+              />
             </div>
             <span className="text-xs uppercase tracking-[0.4em] font-medium text-text-hero">
               The Sorbet Society
