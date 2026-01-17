@@ -135,11 +135,11 @@ export default function Preloader({ onComplete }: PreloaderProps) {
       }
     });
 
-    // Animate through the sequence - exactly 5 seconds
+    // Animate through the sequence - constant velocity for high-impact feel
     playTimeline.to(frameObj, {
       frame: frameCount - 1,
-      duration: 5.0,
-      ease: "power2.inOut",
+      duration: 4.0, // Snappier playback
+      ease: "none",
       onUpdate: () => {
         drawFrame(Math.round(frameObj.frame));
       }
@@ -147,18 +147,19 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
     // TYPOGRAPHIC REVEAL: "Pure Flavor"
     playTimeline.fromTo(".preloader-brand", 
-      { opacity: 0, y: 60, scale: 0.9, filter: "blur(10px)" },
-      { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 2.5, ease: "expo.out" },
-      0.8
+      { autoAlpha: 0, y: 60, scale: 0.9, filter: "blur(10px)" },
+      { autoAlpha: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 2.0, ease: "expo.out" },
+      0.5
     );
 
-    // Subtle floating animation for the text
+    // SEPARATE Floating animation to avoid blocking timeline onComplete
     gsap.to(".preloader-brand", {
       scale: 1.05,
-      duration: 5,
+      duration: 4,
       repeat: -1,
       yoyo: true,
-      ease: "sine.inOut"
+      ease: "sine.inOut",
+      delay: 1.5
     });
 
     const handleResize = () => drawFrame(Math.round(frameObj.frame));
@@ -190,7 +191,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
       {/* Kinetic Brand Lockup (Pure Flavor) - BIG and BEAUTIFUL */}
       {isImagesLoaded && (
-        <div className="preloader-brand relative z-20 flex flex-col items-center pointer-events-none drop-shadow-[0_0_50px_rgba(231,111,81,0.3)]">
+        <div className="preloader-brand opacity-0 invisible relative z-20 flex flex-col items-center pointer-events-none drop-shadow-[0_0_50px_rgba(231,111,81,0.3)]">
           <div className="flex flex-col items-center">
              <span className="text-[12px] md:text-[14px] uppercase tracking-[1em] text-accent/90 mb-6 font-bold">The Sorbet Society</span>
              <h1 className="text-[16vw] md:text-[12vw] font-display italic leading-[0.7] text-text-hero">

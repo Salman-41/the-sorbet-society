@@ -45,6 +45,8 @@ export const metadata: Metadata = {
   },
 };
 
+import CustomCursor from "@/components/CustomCursor";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,6 +55,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${bodoniModa.variable} ${sora.variable}`}>
+        <CustomCursor />
         <div className="ambient-glow" />
         {children}
       </body>

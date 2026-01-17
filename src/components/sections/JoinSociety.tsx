@@ -94,7 +94,10 @@ export default function JoinSociety() {
                   Register your botanical lineage to access the restricted archives of The Sorbet Society.
                 </p>
 
-                <button className="cta-button w-full flex items-center justify-center gap-4 group/btn">
+                <button 
+                  className="cta-button w-full flex items-center justify-center gap-4 group/btn"
+                  data-cursor-label="Join"
+                >
                   <span>Initialize Access</span>
                   <div className="w-5 h-5 relative flex items-center justify-center">
                     <div className="absolute inset-0 bg-deep-sea rounded-full scale-0 group-hover/btn:scale-100 transition-transform duration-500" />

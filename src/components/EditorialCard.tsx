@@ -32,6 +32,7 @@ export default function EditorialCard({
       <div 
         ref={cardRef}
         className={`relative group max-w-sm ${className}`}
+        data-cursor-label="Explore"
       >
         {/* Editorial Frame Markers */}
         <div className="absolute -top-2 -left-2 text-accent/20 text-[8px] font-light tracking-tighter cursor-default select-none group-hover:text-accent/40 transition-colors duration-700">＋</div >

@@ -72,6 +72,11 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  cursor: none !important;
+}
+
+a, button, [role="button"], .interactive {
+  cursor: none !important;
 }
 
 /* Film Grain Overlay — Adds artisanal texture */
@@ -596,20 +601,6 @@ body::after {
   transform: scale(1.05);
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   SCROLL PROGRESS INDICATOR
-═══════════════════════════════════════════════════════════════════════════ */
-
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: linear-gradient(90deg, var(--color-coral), var(--color-mango));
-  z-index: 10000;
-  transition: width 0.1s ease-out;
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    RESPONSIVE ADJUSTMENTS

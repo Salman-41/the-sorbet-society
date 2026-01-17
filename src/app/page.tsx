@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
 import FrameSequence from "@/components/FrameSequence";
 import Marquee from "@/components/Marquee";
-import ScrollProgress from "@/components/ScrollProgress";
 import ScrollReveal from "@/components/ScrollReveal";
 import HeroOverlay from "@/components/HeroOverlay";
 import CustomCursor from "@/components/CustomCursor";
@@ -54,7 +53,6 @@ export default function Home() {
       
       <div className={`${preloaderComplete ? "opacity-100" : "opacity-0 pointer-events-none"} transition-opacity duration-1000 ease-in-out`}>
         <SmoothScrollProvider>
-          <ScrollProgress />
           <Navbar />
           <CustomCursor />
           <main className="relative">
