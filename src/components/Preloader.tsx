@@ -22,7 +22,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
   const [isImagesLoaded, setIsImagesLoaded] = useState(false);
   const [isAnimationComplete, setIsAnimationComplete] = useState(false);
 
-  const frameCount = 120;
+  const frameCount = 100;
   const framePath = "/sequence-mango/frame-";
 
   // Preload all images in the mango sequence
